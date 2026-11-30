@@ -87,7 +87,7 @@ The existing validation plan is pinned to
 Every gate must pass before requesting full frozen qualification. These
 public diagnostics are a pilot screen. Even a pass does not establish broad
 generalization or replace independent qualification. A failed pilot keeps the
-accepted base and ends the fixed trial. Training execution remains pending the update runner and GPU runtime checks.
+accepted base and ends the fixed trial. The two accepted-base training arms are pending.
 
 
 ## Deterministic batch rehearsal
@@ -124,3 +124,16 @@ python -m training.function_window_pilot train \
   --plan docs/training/function-window-pairs-2026-11-30.json \
   --base /path/to/phase4-accepted.pt --out /path/to/new-endpoints
 ```
+
+## CUDA runtime result
+
+The [pinned preflight configuration](function-window-cuda-preflight-2026-11-30.json)
+completed as private Kaggle kernel version 1 on November 30. A Tesla T4 with
+PyTorch 2.11.0+cu130, CUDA 13.0, and FP16 completed the disposable fused-AdamW
+update in the deterministic runtime. The canary loss was finite at 4.17007 and
+the subprocess returned 0 in 12.5 seconds. It mounted no checkpoint or corpus.
+This verifies runtime compatibility for the canary size. Full-context memory,
+throughput and both pilot endpoints remain unmeasured.
+
+The [pinned training configuration](function-window-pilot-kaggle-2026-11-30.json)
+is ready for the bounded two-arm run. The candidate gate remains pending.
