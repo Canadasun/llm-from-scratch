@@ -87,5 +87,22 @@ The existing validation plan is pinned to
 Every gate must pass before requesting full frozen qualification. These
 public diagnostics are a pilot screen. Even a pass does not establish broad
 generalization or replace independent qualification. A failed pilot keeps the
-accepted base and ends the fixed trial. Training execution remains pending the
-paired-window loader and deterministic rehearsal.
+accepted base and ends the fixed trial. Training execution remains pending the update runner and GPU runtime checks.
+
+
+## Deterministic batch rehearsal
+
+The [rehearsal report](function-window-rehearsal-2026-11-30.json) records the
+complete schedule using the accepted checkpoint and pinned shards. Both arms
+loaded identical initial tensors and followed the same four pair permutations.
+Each delivered 256 microbatches and 2,097,152 shifted targets. The target
+digests differed by arm. The loader verified each window against the frozen
+plan and rejects a mismatched plan, window, batch size or attempt to read past
+the budget. The CPU rehearsal performed zero model updates.
+
+```sh
+python -m training.function_window_rehearsal \
+  --data-dir /path/to/corpus-v3/shards \
+  --plan docs/training/function-window-pairs-2026-11-30.json \
+  --base checkpoints/phase4-accepted.pt --out /path/to/new-report.json
+```

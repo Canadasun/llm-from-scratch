@@ -55,5 +55,6 @@ and did not read test or private holdout files.
 
 The [complete-function exposure pilot](function-window-pilot.md) freezes the
 matched window plan, bounded recipe, and outcome gates. The preparation gate
-passed with 512 matched documents. Stage 4 starts with a pinned loader and a
-deterministic rehearsal before any model updates.
+passed with 512 matched documents. The Stage 4 loader and deterministic
+batch rehearsal are complete. The paired update runner and GPU runtime checks
+precede model updates.
