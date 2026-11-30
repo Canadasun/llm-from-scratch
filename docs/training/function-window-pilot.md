@@ -106,3 +106,21 @@ python -m training.function_window_rehearsal \
   --plan docs/training/function-window-pairs-2026-11-30.json \
   --base checkpoints/phase4-accepted.pt --out /path/to/new-report.json
 ```
+
+## Paired update runner
+
+The runner reuses the existing AdamW, precision and gradient-accumulation code.
+It requires CUDA and tests the runtime with a disposable model before loading
+the accepted checkpoint or corpus. Each arm checks its initial weights against
+the CPU rehearsal, uses fresh optimizer state, and rejects skipped updates,
+nonfinite losses or weights, and incomplete schedules. Both endpoints become
+available together only after the two arms finish and their initial states and
+recipes match. They are pilot artifacts pending qualification.
+
+```sh
+python -m training.function_window_pilot preflight
+python -m training.function_window_pilot train \
+  --data-dir /path/to/corpus-v3/shards \
+  --plan docs/training/function-window-pairs-2026-11-30.json \
+  --base /path/to/phase4-accepted.pt --out /path/to/new-endpoints
+```
