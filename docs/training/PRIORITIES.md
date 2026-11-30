@@ -34,9 +34,14 @@ Stop this sequence of small-curriculum SFT trials; do not simply add more steps.
    The [accepted-model measurement](format-measure-2026-11-17.md) completed all
    24 responses: every response reached 384 tokens, and none produced the required
    function shape. Both instruction-conditioned formats fail before execution.
-   Next freeze a matched-task raw-header continuation diagnostic to distinguish
-   continuation ability from unseen role/response-boundary transfer, preserving
-   all six evaluation families outside training. No more training follows from
+   The [matched raw-header continuation diagnostic](raw-header-continuation.md)
+   completed on the checksum-verified accepted base. Two raw responses parsed,
+   none had the required shape, and all 12 exhausted the budget. The training-only
+   format and length check is recorded. All six evaluation families remain outside
+   training. Use the base exposure audit to design a diagnostic for reachable
+   function bodies before proposing more training. The offline boundary rule
+   recovered nine syntactically eligible bodies, and isolated scoring found zero
+   fully correct solutions across them. No more training follows from
    this failed screen alone. The
    [base diagnosis](base-diagnosis-2026-11-14.md) and completed control establish
    that repaired body exposure improves loss, but not useful coding in this budget.

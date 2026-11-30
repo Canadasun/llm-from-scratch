@@ -99,3 +99,33 @@ def test_reference_report_preserves_mode_and_boolean_format(monkeypatch):
     result = probe.verify()
     assert {row["mode"] for row in result["results"]} == {"module", "body"}
     assert all(type(row["format"]) is bool for row in result["results"])
+
+
+def test_raw_header_diagnostic_uses_frozen_prompts_and_body_scoring(monkeypatch):
+    saved, state = fixture()
+    tokenizer = from_dict(state)
+    old_rows = saved["responses"]
+    saved["responses"] = {}
+    saved["meta"].update(wrapper=run.RAW_WRAPPER, probe_sha256=run.RAW_PROBE_SHA)
+    for task, mode, text in run.probe_rows(run.RAW_WRAPPER):
+        assert text == f"# {task.spec}\n{task.header}"
+        assert USER not in text and ASSISTANT not in text
+        saved["responses"][f"{task.family}:{mode}"] = {
+            **old_rows[f"{task.family}:body"],
+            "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+            "prompt_tokens": len(tokenizer.encode(text, allowed_special="all")),
+        }
+    assert len(saved["responses"]) == 12
+    monkeypatch.setattr(run, "sandbox_preflight", lambda: {"available": True})
+
+    def score_body(task, mode, response):
+        assert mode == "body" and response == task.body
+        return {"syntax": True, "format": True, "functional": True}
+
+    monkeypatch.setattr(run, "score_response", score_body)
+    result = run.score(saved, state)
+    assert set(result["summary"]) == {"train-raw-header", "evaluation-raw-header"}
+    assert all(row["functional"] == 6 for row in result["summary"].values())
+    saved["meta"]["wrapper"] = run.ROLE_WRAPPER
+    with pytest.raises(ValueError, match="probe changed"):
+        run.validate(saved, state)
