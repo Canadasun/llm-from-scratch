@@ -1,0 +1,91 @@
+# Frozen complete-function exposure pilot
+
+This stage freezes the comparison and verifies its training inputs. The hypothesis
+is that a higher share of complete function targets improves held-out Python
+correctness at a matched token budget. The earlier uniform-sampler pilot improved
+loss without improving functional code. This pilot therefore makes functional
+tests the primary outcome.
+
+## Data and contrasts
+
+The [frozen training pairs](function-window-pairs-2026-11-30.json) have SHA-256
+`374d3d5ffb492272bcb6dae831aa7fc72fe208f7fe35c5ef197a7d943122d6b5`.
+The plan binds the corpus manifest, train and validation file hashes, shard
+manifest, tokenizer, document and repository digests, and exact window hashes.
+It contains coordinates and hashes only.
+
+Both arms use the same 512 training documents, one per Stack repository group.
+The seeded reservoir is drawn from long Stack training documents. Each selected
+document is re-encoded and compared byte-for-byte at the token level with its
+pinned shard. The control draws a uniform legal start within that document.
+The treatment draws a legal start conditional on a complete selected Python
+function appearing among shifted targets. The selected function extends beyond
+the original document prefix. Every window is 1,025 tokens and stays within its
+document. The construction excludes shared validation groups and exact validation
+document text, and prevents duplicate windows across document pairs. It reads
+train and validation files only.
+
+| Measurement | Control | Treatment |
+| --- | ---: | ---: |
+| Distinct windows | 512 | 512 |
+| Windows containing the complete selected function as targets | 114 | 512 |
+| Complete function spans among shifted targets | 1,769 | 2,291 |
+
+The predeclared input gate requires treatment inclusion in all pairs and control
+inclusion in at most 75%. It passed. There are zero identical within-pair
+windows. The comparison applies to these long, repository-balanced documents.
+It does not directly compare with global uniform training or rule out near
+duplicates and all possible benchmark contamination. AST spans omit decorators.
+
+## Fixed training protocol
+
+- Initialize each arm from the accepted Phase 4 weights with SHA-256
+  `1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593`.
+  Import weights and tokenizer. Initialize a fresh AdamW state and record
+  matching parameter and initial RNG hashes.
+- Use 64 optimizer attempts per arm, batch 8, accumulation 4, context 1,024.
+  Consume each pair once per epoch for four epochs using a shared pair-order
+  permutation seeded with 1338. Each arm receives exactly 2,097,152 target
+  tokens and at most four exposures to each of its windows. Dropout/model seed
+  is 1337. Document and repository composition match by construction.
+- Use LR 1e-5, eight warmup steps, cosine decay to 1e-6, weight decay 0.1,
+  gradient clipping 1.0 and the existing sampler-control AdamW defaults.
+  Use the same free GPU, Torch version, deterministic math attention, precision
+  and optimizer settings for both arms. For the existing FP16 recipe, start at
+  scale 1,024. A skipped update, hash mismatch, out-of-order pair, unequal recipe
+  or incomplete endpoint invalidates the comparison. Stop at 64 attempts or
+  one hour of training wall time per arm, whichever comes first.
+- Verify every planned window digest against the loaded shard before updates.
+  Evaluate the fixed endpoints and the untouched base. Record complete run
+  metadata. This protocol authorizes neither paid compute nor serving changes.
+
+## Predeclared outcome gate
+
+Use deterministic temperature 1/top-k 1, 384 generated tokens and seed 1337 per
+task. Compare task-by-task against both control and unchanged base under identical
+runtime and prompt settings. Run model-produced Python through the existing
+Linux sandbox. Report syntax, shape, case results, functional successes and
+token-limit stops separately. No best-checkpoint or best-prompt selection.
+
+| Gate | Required treatment outcome |
+| --- | --- |
+| Published Python screen | On the existing first-25 completion task screen, at least 3 more fully passing tasks than each comparator and zero lost base passes. Run the corresponding chat screen and require retention of its base passes. |
+| Separate family probe | At least 1 new fully passing evaluation-family response versus both comparators on the six original raw-header evaluation tasks. Use the original full-response scoring as the gate and retain boundary results as diagnostics. |
+| Defensive-security retention | No decrease versus the unchanged base in any existing preview behavior category, including prompt injection. Report integer counts per category. |
+| Prose retention | No more than 0.02 nats/target above the unchanged base on the existing frozen prose-uniform validation windows. |
+
+Frozen file hashes for the Python task list and executable case fixtures are
+`66fcb56ce7919a5e5f29712b834a5b406813d0e72037c896cf90249aab849e2b` and
+`5af0d6f20a117731e3c499d0ae4512fec26c4dcf770812f88baf1499aa0450db`.
+Preview behavior is pinned to
+`0e2ff73769e8574b36b5d102fbaca1539e91164ec17baaadbff276abbddccb87`.
+The raw-header suite digest is
+`ea07b34361c3cd82c3fdc781f79a16892c8193d6b704dbe5c81ccce2b64742bb`.
+The existing validation plan is pinned to
+`3ee5f39fc87341ac1385792be86187fcadc3e1474e799aadeff540f774e67016`.
+
+Every gate must pass before requesting full frozen qualification. These
+public diagnostics are a pilot screen. Even a pass does not establish broad
+generalization or replace independent qualification. A failed pilot keeps the
+accepted base and ends the fixed trial. Training execution remains pending the
+paired-window loader and deterministic rehearsal.

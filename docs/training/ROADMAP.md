@@ -51,11 +51,9 @@ draws or windows that spill into a file from a preceding document.
 Decorators are outside the measured spans. The audit executed no corpus code
 and did not read test or private holdout files.
 
-For stage 3, design a matched comparison between uniform windows and windows
-that intentionally include complete function spans. Cap the latter by source
-and document so the comparison can distinguish function exposure from repeated
-examples. Match the initialization, total target tokens, optimizer, and
-decoding. Before spending compute, freeze the training-only window manifests,
-overlap checks, the budget, and an independent functional gate with explicit
-security and prose retention criteria. The previous uniform-window pilot
-improved loss without a functional gain, so a new trial needs these controls.
+## Stage 3 result
+
+The [complete-function exposure pilot](function-window-pilot.md) freezes the
+matched window plan, bounded recipe, and outcome gates. The preparation gate
+passed with 512 matched documents. Stage 4 starts with a pinned loader and a
+deterministic rehearsal before any model updates.
