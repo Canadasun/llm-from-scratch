@@ -5,6 +5,8 @@ possible at cybersecurity and Python programming. This is a long-term research
 objective. A claim of being the smartest model requires independent comparative
 evidence and is not established by this project.
 
+See the [completion roadmap](ROADMAP.md) for the current stage and its evidence.
+
 ## Latest completed experiment
 
 The [sampler control](sampler-control-results-2026-11-14.md) completed 200 updates

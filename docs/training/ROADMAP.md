@@ -1,0 +1,61 @@
+# LLM-from-scratch roadmap
+
+The current local checkpoint is ready for manual testing. The research target
+is a project-trained model that improves Python task completion while retaining
+the existing defensive-security and general-language qualification results.
+
+```mermaid
+flowchart TD
+    A["Accepted Phase 4 baseline · local CLI ready"] --> B["Measure full function exposure in the original sampler"]
+    B --> C["Freeze a distinct training hypothesis and held-out comparison"]
+    C --> D["Run matched, bounded training only if justified"]
+    D --> E{"Functional gains and retention gates pass?"}
+    E -->|No| F["Keep accepted base · record failure and revisit hypothesis"]
+    F --> C
+    E -->|Yes| G["Run complete frozen qualification"]
+    G --> H{"Independent qualification passes?"}
+    H -->|No| F
+    H -->|Yes| I["Publish a versioned candidate, test command and model card"]
+```
+
+| Stage | Deliverable | Exit criteria |
+| --- | --- | --- |
+| 1. Baseline | Reproducible CLI, timing and format measurements | Checkpoint hash verified. Speed measured against unchanged weights. Historical and boundary scores remain reproducible. |
+| 2. Exposure | Manifest-verified static corpus sample | Report complete, truncated and outside-prefix function spans separately. State sampling and shard-boundary limits. |
+| 3. Experiment design | Matched control and a distinct treatment | Freeze hypothesis, corpus and task hashes, initialization, budget, contamination checks, and pass criteria before running. Preserve the evaluation families outside training. |
+| 4. Candidate gate | Bounded, reproducible comparison | Require functional Python gains on held-out families and retention on existing categories. Track syntax, response boundaries, throughput, and loss separately. Reject a candidate on a failed gate. |
+| 5. Qualification and handoff | Frozen evaluation results, model card, and local test instructions | Preserve provenance and publish verified results with the candidate artifact. Treat deployment as a separate decision. |
+
+The raw-header screen recovered nine syntactically eligible prefixes and zero
+fully correct solutions after isolated scoring. A stopping rule alone is
+insufficient for the next candidate. The exposure audit should inform a
+hypothesis about complete-function learning before any new training budget is used.
+
+## Stage 2 result
+
+The November 30 audit verified shard manifest
+`57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd`
+and the corpus manifest's train and validation file digests. It sampled 512
+code files per split with seed 1729. In each split, 511 files parsed.
+
+| Split | Complete in first 1,025 tokens | Truncated by prefix | Starts outside prefix | Total function spans |
+| --- | ---: | ---: | ---: | ---: |
+| Train | 1,383 | 124 | 1,568 | 3,075 |
+| Validation | 1,383 | 155 | 1,352 | 2,890 |
+
+The unit is an AST function span extending from `def` or `async def` to
+the end of its last statement. In this file-uniform sample, 45.0% of training
+function spans fit entirely in their own document prefix. This measures fit in
+that prefix before shard-end clipping. It does not measure actual historical
+draws or windows that spill into a file from a preceding document.
+Decorators are outside the measured spans. The audit executed no corpus code
+and did not read test or private holdout files.
+
+For stage 3, design a matched comparison between uniform windows and windows
+that intentionally include complete function spans. Cap the latter by source
+and document so the comparison can distinguish function exposure from repeated
+examples. Match the initialization, total target tokens, optimizer, and
+decoding. Before spending compute, freeze the training-only window manifests,
+overlap checks, the budget, and an independent functional gate with explicit
+security and prose retention criteria. The previous uniform-window pilot
+improved loss without a functional gain, so a new trial needs these controls.
