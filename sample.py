@@ -7,6 +7,8 @@ Run:
 
 import argparse
 import os
+import sys
+import time
 
 import torch
 
@@ -20,6 +22,7 @@ def main():
     ap.add_argument("--ckpt", default=os.path.join("checkpoints", "ckpt.pt"))
     ap.add_argument("--prompt", default="\n")
     ap.add_argument("--tokens", type=int, default=400)
+    ap.add_argument("--timing", action="store_true", help="report generation throughput on stderr")
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top_k", type=int, default=None)
     ap.add_argument("--no-safety", action="store_true",
@@ -56,7 +59,9 @@ def main():
         ids = tokenizer.encode("\n")
     idx = torch.tensor([ids], dtype=torch.long)
 
+    started = time.perf_counter()
     out = model.generate(idx, args.tokens, temperature=args.temperature, top_k=args.top_k)
+    elapsed = time.perf_counter() - started
     text = tokenizer.decode(out[0].tolist())
 
     # Use-safety: check the generation before showing it.
@@ -68,6 +73,9 @@ def main():
             print(content_policy.caution_text(d))
 
     print(text)
+    if args.timing:
+        generated = out.size(1) - idx.size(1)
+        print(f"{generated} tokens in {elapsed:.2f}s ({generated / elapsed:.1f} tokens/s)", file=sys.stderr)
 
 
 if __name__ == "__main__":

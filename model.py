@@ -175,7 +175,7 @@ class GPT(nn.Module):
     def load_state_dict(self, state_dict, strict=True, assign=False):
         return super().load_state_dict(upgrade_state_dict(state_dict), strict=strict, assign=assign)
 
-    def forward(self, idx, targets=None, cache=None):
+    def forward(self, idx, targets=None, cache=None, *, last_only=False):
         B, T = idx.shape
         past = cache.length if cache is not None else 0
         assert past + T <= self.cfg.block_size, "sequence longer than block_size"
@@ -187,6 +187,9 @@ class GPT(nn.Module):
             x = block(x, cache.layers[i] if cache is not None else None)
         if cache is not None:
             cache.length = past + T
+        # Generation only consumes the final position. Keep full logits for training and evaluation.
+        if last_only and targets is None:
+            x = x[:, -1:, :]
         x = self.ln_f(x)
         logits = self.head(x)                         # (B, T, vocab_size)
 
@@ -222,12 +225,12 @@ class GPT(nn.Module):
             if use_cache and idx.size(1) <= self.cfg.block_size:
                 if cache is None:
                     cache = KVCache(len(self.blocks))
-                    logits, _ = self(idx, cache=cache)
+                    logits, _ = self(idx, cache=cache, last_only=True)
                 else:
-                    logits, _ = self(idx[:, -1:], cache=cache)
+                    logits, _ = self(idx[:, -1:], cache=cache, last_only=True)
             else:
                 cache = None
-                logits, _ = self(idx[:, -self.cfg.block_size:])
+                logits, _ = self(idx[:, -self.cfg.block_size:], last_only=True)
             logits = logits[:, -1, :] / temperature
             if top_k is not None:
                 v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
