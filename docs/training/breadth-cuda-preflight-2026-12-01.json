@@ -1,0 +1,9 @@
+{
+  "purpose": "Disposable CUDA check for the breadth pilot; no accepted checkpoint or external training inputs mounted",
+  "code_slug": "llmfs-code-breadth-20261201",
+  "code_commit": "e7c12309f679c526a46396c603b07f89dc014562",
+  "code_tar_sha256": "ac7732302e02598a48028eef32bdbb7b4edf3b50f4611371524730b8d0e5df84",
+  "steps": [
+    {"name": "cuda-preflight", "args": ["-m", "training.breadth_pilot_train", "preflight"], "timeout": 180}
+  ]
+}

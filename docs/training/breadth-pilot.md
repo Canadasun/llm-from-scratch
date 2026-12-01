@@ -74,3 +74,22 @@ The CPU dry run used the checksum-verified Phase 4 checkpoint. The
 streams and verifies identical initial model and RNG states. Each schedule
 delivered exactly 12 planned batches and 6,920 targets. The dry run made
 zero updates. The CUDA update runner and its runtime check precede training.
+
+## CUDA preflight
+
+The breadth runner reuses the existing target-normalized update, verifies both
+masked batch digests against the frozen rehearsal, and stages both endpoints
+before publishing evaluation-pending artifacts. The refactored CPU rehearsal
+still produced the original report byte for byte. The loader test rejected a
+one-token change before any training.
+
+The [private CUDA preflight](breadth-cuda-preflight-2026-12-01.json) passed on a
+Tesla T4 with PyTorch 2.11.0+cu130, CUDA 13.0, and FP16. Its disposable model
+used an 8-by-512 batch, 455 unmasked targets, and one update. It recorded a
+finite loss of 4.16404 and returned 0 in 10.9 seconds. The accepted checkpoint
+and external training data were absent from the run. This tests runtime
+compatibility for disposable weights. The full two-arm run remains pending.
+
+The [pinned training configuration](breadth-pilot-kaggle-2026-12-01.json)
+mounts the existing accepted checkpoint and uses the verified source archive.
+No accepted-model update ran in preflight.
