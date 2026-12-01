@@ -1,0 +1,26 @@
+{
+  "backend": "cpu_float32_deterministic_math_sdpa",
+  "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "context": 1024,
+  "fixture_sha256": "a2140b5ecc9075a2d17c889b81e03e1559059d8d69660044516c48cececba5f6",
+  "max_new_tokens": 384,
+  "rows": {
+    "interface-hysteresis-transitions:body": "# Start inactive. Activate at or above high. Deactivate at or below low. Count state changes. Assume low < high.\ndef count_transitions(values, low, high):\n",
+    "interface-hysteresis-transitions:full": "<|user|>Start inactive. Activate at or above high. Deactivate at or below low. Count state changes. Assume low < high.\nReturn only a complete Python function with this exact signature.\ndef count_transitions(values, low, high):\n<|assistant|>",
+    "interface-hysteresis-transitions:transfer": "<|user|>Rename the following function. Preserve its body and return only the complete Python function with this exact signature.\ndef count_transitions_renamed(values, low, high):\n\ndef count_transitions(values, low, high):\n    active = False\n    count = 0\n    for value in values:\n        next_active = value > low if active else value >= high\n        count += next_active != active\n        active = next_active\n    return count\n<|assistant|>",
+    "interface-initial-plateau-width:body": "# Return the number of leading items equal to the first item. Return zero for an empty list.\ndef initial_plateau(values):\n",
+    "interface-initial-plateau-width:full": "<|user|>Return the number of leading items equal to the first item. Return zero for an empty list.\nReturn only a complete Python function with this exact signature.\ndef initial_plateau(values):\n<|assistant|>",
+    "interface-initial-plateau-width:transfer": "<|user|>Rename the following function. Preserve its body and return only the complete Python function with this exact signature.\ndef initial_plateau_renamed(values):\n\ndef initial_plateau(values):\n    if not values:\n        return 0\n    count = 0\n    for value in values:\n        if value != values[0]:\n            break\n        count += 1\n    return count\n<|assistant|>",
+    "interface-longest-anchored-word:body": "# Return the longest word that starts with prefix. Resolve equal lengths in input order. Return an empty string if none match.\ndef longest_anchor(words, prefix):\n",
+    "interface-longest-anchored-word:full": "<|user|>Return the longest word that starts with prefix. Resolve equal lengths in input order. Return an empty string if none match.\nReturn only a complete Python function with this exact signature.\ndef longest_anchor(words, prefix):\n<|assistant|>",
+    "interface-longest-anchored-word:transfer": "<|user|>Rename the following function. Preserve its body and return only the complete Python function with this exact signature.\ndef longest_anchor_renamed(words, prefix):\n\ndef longest_anchor(words, prefix):\n    best = ''\n    for word in words:\n        if word.startswith(prefix) and len(word) > len(best):\n            best = word\n    return best\n<|assistant|>",
+    "interface-wrapped-exclusive-width:body": "# Return the forward modular distance from start to end. Endpoints may be negative. If period is nonpositive, return zero.\ndef arc_width(start, end, period):\n",
+    "interface-wrapped-exclusive-width:full": "<|user|>Return the forward modular distance from start to end. Endpoints may be negative. If period is nonpositive, return zero.\nReturn only a complete Python function with this exact signature.\ndef arc_width(start, end, period):\n<|assistant|>",
+    "interface-wrapped-exclusive-width:transfer": "<|user|>Rename the following function. Preserve its body and return only the complete Python function with this exact signature.\ndef arc_width_renamed(start, end, period):\n\ndef arc_width(start, end, period):\n    return (end - start) % period if period > 0 else 0\n<|assistant|>"
+  },
+  "seed_per_response": 1337,
+  "temperature": 1.0,
+  "tokenizer_sha256": "bcefb776782e7c728c19a39376746bf94816700f9ce2c4b4513a09122d5e10ac",
+  "top_k": 1,
+  "truncation": "forbidden"
+}

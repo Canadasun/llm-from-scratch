@@ -1,0 +1,176 @@
+{
+  "protocol_sha256": "03e8ebf16e6b4c6b767e5d1602429576a7277afe039845f0e8d8c2a2be12be4c",
+  "responses_sha256": "492addb7b96d25a86e0b96bd36fb6030a583fbd0769eaf6d150916f75eed55d5",
+  "results": {
+    "interface-hysteresis-transitions:body": {
+      "boundary": {
+        "cases_passed": 1,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "body",
+      "stop_reason": "token_budget"
+    },
+    "interface-hysteresis-transitions:full": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "full",
+      "stop_reason": "token_budget"
+    },
+    "interface-hysteresis-transitions:transfer": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "transfer",
+      "preserved_body_ast": false,
+      "stop_reason": "special_token"
+    },
+    "interface-initial-plateau-width:body": {
+      "boundary": {
+        "cases_passed": 0,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "one_function_required",
+        "status": "format_rejected",
+        "syntax": true
+      },
+      "mode": "body",
+      "stop_reason": "token_budget"
+    },
+    "interface-initial-plateau-width:full": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "full",
+      "stop_reason": "token_budget"
+    },
+    "interface-initial-plateau-width:transfer": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "transfer",
+      "preserved_body_ast": false,
+      "stop_reason": "special_token"
+    },
+    "interface-longest-anchored-word:body": {
+      "boundary": null,
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "missing_implementation",
+        "status": "format_rejected",
+        "syntax": true
+      },
+      "mode": "body",
+      "stop_reason": "token_budget"
+    },
+    "interface-longest-anchored-word:full": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "full",
+      "stop_reason": "token_budget"
+    },
+    "interface-longest-anchored-word:transfer": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "transfer",
+      "preserved_body_ast": false,
+      "stop_reason": "special_token"
+    },
+    "interface-wrapped-exclusive-width:body": {
+      "boundary": {
+        "cases_passed": 0,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "body",
+      "stop_reason": "token_budget"
+    },
+    "interface-wrapped-exclusive-width:full": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "full",
+      "stop_reason": "token_budget"
+    },
+    "interface-wrapped-exclusive-width:transfer": {
+      "full_response": {
+        "format": false,
+        "functional": false,
+        "reason": "syntax",
+        "status": "format_rejected",
+        "syntax": false
+      },
+      "mode": "transfer",
+      "preserved_body_ast": false,
+      "stop_reason": "token_budget"
+    }
+  },
+  "sandbox": {
+    "available": true,
+    "detail": "sandbox executed the canary function correctly",
+    "status": "passed"
+  },
+  "schema": "python_interface_scores_v1"
+}

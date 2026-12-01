@@ -71,3 +71,9 @@ The [retention and interface follow-up](defensive-retention-and-interface-diagno
 reproduced the shared defensive regressions by measuring confidence margins and
 verified controls for four new evaluation-only Python families. The next
 measurement can run on the accepted checkpoint before any training trial.
+
+The [accepted-model interface diagnostic](defensive-retention-and-interface-diagnostic.md#december-1-accepted-model-result)
+completed all 12 responses. Three recovered bodies reached functional checks
+and none passed. All four interface-transfer responses failed syntax. Use
+these separate weaknesses to define the next training hypothesis and keep
+every acceptance gate in place.
