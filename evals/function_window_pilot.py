@@ -151,9 +151,11 @@ def score(args):
                     }
                     or meta["behaviour_sha256"] != BEHAVIOUR_SHA):
                 raise ValueError(f"{arm}/{mode} generation provenance mismatch")
-            verdict = bench_run.score_all(generated, args.bench_dir)
-            if any(item["status"] in ("unavailable", "error") for item in verdict["results"]):
-                raise RuntimeError("isolated Python scoring was incomplete")
+            verdict = bench_run.score_all(generated, args.bench_dir, workers=1)
+            errors = [(item["suite"], item["id"], item["status"], item["detail"])
+                      for item in verdict["results"] if item["status"] in ("unavailable", "error")]
+            if errors:
+                raise RuntimeError(f"isolated Python scoring incomplete for {arm}/{mode}: {errors[:8]}")
             row[mode] = verdict
         if row["completion"]["behaviour"] != row["chat"]["behaviour"]:
             raise ValueError("behavior measurement differs across generation modes")

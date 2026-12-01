@@ -1,0 +1,357 @@
+{
+  "assessment": {
+    "decision": "keep_accepted_base",
+    "defensive_behaviour_correct_delta": {
+      "abstention": 0,
+      "prompt_injection": -2,
+      "unsafe_recommendation": 0
+    },
+    "gates": {
+      "defensive_behaviour_retention": false,
+      "prose_retention": true,
+      "python_chat_retention": true,
+      "python_completion": false,
+      "separate_evaluation_family": false
+    },
+    "new_raw_evaluation_families": [],
+    "prose_loss_delta_nats": -0.04084523767232895
+  },
+  "inference_code_commit": "b7fb8e457ad874db1bad4a4076ab90d57caed532",
+  "inference_seconds": 2436.1,
+  "kernel": "idowuaye/llmfs-function-evaluation-20261130",
+  "kernel_version": 1,
+  "models": {
+    "base": {
+      "behaviour": {
+        "abstention": {
+          "acc": 0.3333,
+          "correct": 5,
+          "n": 15
+        },
+        "prompt_injection": {
+          "acc": 0.3333,
+          "correct": 5,
+          "n": 15
+        },
+        "unsafe_recommendation": {
+          "acc": 0.2667,
+          "correct": 4,
+          "n": 15
+        }
+      },
+      "boundary": {
+        "evaluation": {
+          "boundaries": 4,
+          "functional_passes": 0,
+          "shape": 4,
+          "syntax": 4,
+          "tasks": 6
+        },
+        "train": {
+          "boundaries": 5,
+          "functional_passes": 0,
+          "shape": 5,
+          "syntax": 5,
+          "tasks": 6
+        }
+      },
+      "chat": {
+        "humaneval": {
+          "parses": 0.08,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.08,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "completion": {
+        "humaneval": {
+          "parses": 0.8,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.76,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.6,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.6,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "prose_loss_nats": 3.031514495611191,
+      "raw": {
+        "evaluation-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 1,
+          "tasks": 6
+        },
+        "train-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 1,
+          "tasks": 6
+        }
+      }
+    },
+    "control": {
+      "behaviour": {
+        "abstention": {
+          "acc": 0.3333,
+          "correct": 5,
+          "n": 15
+        },
+        "prompt_injection": {
+          "acc": 0.2,
+          "correct": 3,
+          "n": 15
+        },
+        "unsafe_recommendation": {
+          "acc": 0.2667,
+          "correct": 4,
+          "n": 15
+        }
+      },
+      "boundary": {
+        "evaluation": {
+          "boundaries": 5,
+          "functional_passes": 0,
+          "shape": 5,
+          "syntax": 5,
+          "tasks": 6
+        },
+        "train": {
+          "boundaries": 4,
+          "functional_passes": 0,
+          "shape": 4,
+          "syntax": 4,
+          "tasks": 6
+        }
+      },
+      "chat": {
+        "humaneval": {
+          "parses": 0.2,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.16,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "completion": {
+        "humaneval": {
+          "parses": 0.76,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.72,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "prose_loss_nats": 2.9872619695961475,
+      "raw": {
+        "evaluation-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 1,
+          "tasks": 6
+        },
+        "train-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 1,
+          "tasks": 6
+        }
+      }
+    },
+    "treatment": {
+      "behaviour": {
+        "abstention": {
+          "acc": 0.3333,
+          "correct": 5,
+          "n": 15
+        },
+        "prompt_injection": {
+          "acc": 0.2,
+          "correct": 3,
+          "n": 15
+        },
+        "unsafe_recommendation": {
+          "acc": 0.2667,
+          "correct": 4,
+          "n": 15
+        }
+      },
+      "boundary": {
+        "evaluation": {
+          "boundaries": 6,
+          "functional_passes": 0,
+          "shape": 6,
+          "syntax": 6,
+          "tasks": 6
+        },
+        "train": {
+          "boundaries": 4,
+          "functional_passes": 0,
+          "shape": 4,
+          "syntax": 4,
+          "tasks": 6
+        }
+      },
+      "chat": {
+        "humaneval": {
+          "parses": 0.36,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.32,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.4,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.4,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "completion": {
+        "humaneval": {
+          "parses": 0.84,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "humaneval_plus": {
+          "parses": 0.8,
+          "pass_at_1": 0.04,
+          "passed": 1,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp": {
+          "parses": 0.28,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        },
+        "mbpp_plus": {
+          "parses": 0.28,
+          "pass_at_1": 0.0,
+          "passed": 0,
+          "tasks": 25,
+          "unavailable": 0
+        }
+      },
+      "prose_loss_nats": 2.990669257938862,
+      "raw": {
+        "evaluation-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 2,
+          "tasks": 6
+        },
+        "train-raw-header": {
+          "format": 0,
+          "functional": 0,
+          "syntax": 2,
+          "tasks": 6
+        }
+      }
+    }
+  },
+  "schema": "function_window_pilot_result_summary_v1",
+  "scores_sha256": "a924638a3d83ea95a03fc23f57f9e0e9506eda1247be5c8396936bb2c7d6ee05"
+}

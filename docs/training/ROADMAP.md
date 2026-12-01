@@ -58,4 +58,6 @@ matched window plan, bounded recipe, and outcome gates. The preparation gate
 passed with 512 matched documents. The Stage 4 loader and deterministic
 batch rehearsal are complete. The bounded update runner and disposable CUDA
 canary passed their checks. Both free-GPU training arms completed with matching
-initial state and verified endpoint hashes. Endpoint scoring remains.
+initial state and verified endpoint hashes. Isolated endpoint scoring found
+no functional gain and a shared prompt-injection regression. The pilot is
+closed, and the accepted base remains the local testing checkpoint.

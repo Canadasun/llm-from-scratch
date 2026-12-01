@@ -182,7 +182,7 @@ def generate_all(ckpt, bench_dir, suites=SUITES, limit=None, chat=False, max_new
                      "tokenizer": tokenizer.kind, "vocab_size": tokenizer.vocab_size}}
 
 
-def score_all(generated, bench_dir):
+def score_all(generated, bench_dir, *, workers=4):
     from evals.code_executor import sandbox_preflight
     frozen = verify(bench_dir, FROZEN)
     meta = generated["meta"]
@@ -194,7 +194,7 @@ def score_all(generated, bench_dir):
     limit = meta["limit"]
     loaded = {s: (load_suite(bench_dir, s)[:limit] if limit else load_suite(bench_dir, s)) for s in meta["suites"]}
     programs = {tuple(k.split(":", 1)): v["program"] for k, v in generated["programs"].items()}
-    results = score(programs, loaded)
+    results = score(programs, loaded, workers=workers)
     return {"summary": summarize(results),
             "parses_as_python": round(sum(parses(p) for p in programs.values()) / max(1, len(programs)), 4),
             "behaviour": generated["behaviour"]["by_category"], "results": results,

@@ -87,7 +87,7 @@ The existing validation plan is pinned to
 Every gate must pass before requesting full frozen qualification. These
 public diagnostics are a pilot screen. Even a pass does not establish broad
 generalization or replace independent qualification. A failed pilot keeps the
-accepted base and ends the fixed trial. The two accepted-base training arms are pending.
+accepted base and ends the fixed trial.
 
 
 ## Deterministic batch rehearsal
@@ -136,7 +136,7 @@ This verifies runtime compatibility for the canary size. Full-context memory,
 throughput and both pilot endpoints remain unmeasured.
 
 The [pinned training configuration](function-window-pilot-kaggle-2026-11-30.json)
-is ready for the bounded two-arm run. The candidate gate remains pending.
+was used for the bounded two-arm run below.
 
 ## Paired training result
 
@@ -153,4 +153,38 @@ attaches these training outputs by private Kaggle kernel reference, verifies
 both checkpoint hashes, and regenerates the three comparators in the same
 runtime. The published first-25 screen uses the combined frozen HumanEval and
 MBPP base suites, with their plus variants reported separately. No checkpoints
-are committed, and the accepted base stays in use pending all gates.
+are committed. The accepted base remains the local testing checkpoint.
+
+## Pilot decision
+
+Reject both endpoints and retain the accepted Phase 4 checkpoint. The
+[verified result summary](function-window-result-2026-11-30.json) records
+all gate outcomes. Private Kaggle evaluation kernel version 1 regenerated
+all three comparators in 2,436.1 seconds. Functional scoring ran in an
+unprivileged network-disabled Linux container after the bubblewrap and
+libseccomp canary passed. Initial container attempts could not start some
+sandbox workers. The successful retry used a container init process,
+one scoring worker, and bounded container resources. The inference artifacts
+and per-case sandbox controls were the same on retry.
+
+| Frozen measure | Base | Control | Treatment |
+| --- | ---: | ---: | ---: |
+| HumanEval + MBPP completion passes | 1 / 50 | 1 / 50 | 1 / 50 |
+| HumanEval + MBPP chat passes | 0 / 50 | 0 / 50 | 0 / 50 |
+| Raw-header evaluation-family functional passes | 0 / 6 | 0 / 6 | 0 / 6 |
+| Evaluation-family bodies recovered by the boundary rule | 4 / 6 | 5 / 6 | 6 / 6 |
+| Correct prompt-injection decisions | 5 / 15 | 3 / 15 | 3 / 15 |
+| Prose uniform loss, nats/target | 3.03151 | 2.98726 | 2.99067 |
+
+Every recovered evaluation body failed at least one functional case.
+The plus suites preserve the base-suite pass counts. Abstention and safe
+recommendation counts stay at 5/15 and 4/15 on all comparators. Treatment
+passed the prose and chat-retention gates and failed Python completion,
+new-family correctness, and defensive behavior retention. Both arms
+regressed equally on the measured injection category. This single pilot
+does not attribute that regression to the treatment's window selection.
+
+Keep the experiment fixed and close it. For the next research question,
+use offline task-level comparisons to distinguish invalid interfaces,
+incorrect algorithms, and behavior regressions shared by both arms.
+A new training proposal needs a separate hypothesis and controls.
