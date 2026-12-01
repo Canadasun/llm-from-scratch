@@ -1,0 +1,26 @@
+{
+  "schema": "track_b_recipe_v1",
+  "status": "fresh_start_recipe_pinned_pending_throughput_and_quota",
+  "model": {"layers": 12, "heads": 10, "width": 640, "dropout": 0.0, "context": 1024, "vocabulary": 16384},
+  "initialization": {"source": "random", "model_seed": 1337, "batch_seed": 1338},
+  "data": {
+    "shards_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+    "tokenizer_sha256": "bcefb776782e7c728c19a39376746bf94816700f9ce2c4b4513a09122d5e10ac",
+    "corpus_manifest_sha256": "948c3e8df13c651f0d2d58b01efc5d7c78520501844686dddf32b4681a55b139",
+    "sampling_mode": "uniform_windows_v1"
+  },
+  "training": {
+    "batch_size": 8, "gradient_accumulation": 16, "peak_lr": 0.0006, "warmup_updates": 1000,
+    "lr_schedule": "cosine", "minimum_lr_ratio": 0.1, "betas": [0.9, 0.95],
+    "weight_decay": 0.1, "gradient_clip": 1.0, "initial_fp16_scale": 1024,
+    "strict_updates": true, "targets_per_update": 131072,
+    "update_cap": 19073, "target_token_cap": 2499936256
+  },
+  "evaluation": {
+    "accepted_base_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+    "public_bench_manifest_sha256": "0a97d6da0c8cf3c25ad81343a3f6f736cdc22cc769383bddfa57f4c8d1b28615",
+    "private_holdout_manifest_sha256": "a09363350b6653ef1592b06e09fe01cdb4dd4e60399c3f8e79827b88aba02273",
+    "behavior_sha256": "0e2ff73769e8574b36b5d102fbaca1539e91164ec17baaadbff276abbddccb87",
+    "source_stratified_validation_sha256": "3ee5f39fc87341ac1385792be86187fcadc3e1474e799aadeff540f774e67016"
+  }
+}

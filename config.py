@@ -35,6 +35,7 @@ class TrainConfig:
     beta2: float = 0.95
     doc_aligned: bool = True
     sampling_mode: str = "uniform_windows_v1"
+    strict_updates: bool = False
 
     # --- tokenizer ---
     tokenizer: str = "char"    # "char" or "bpe"

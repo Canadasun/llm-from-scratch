@@ -66,3 +66,24 @@ changes. Follow the existing zero-cost hosting constraints and release
 process. Track C remains deferred for a separate model-size, context, and
 paid-compute decision. The dependency updates remain separate from this
 training queue. [Release gates](../RELEASE_GATES.md)
+
+## Frozen B0 recipe and acceptance rules
+
+The [recipe](track-b-recipe.json) pins random initialization, the existing
+architecture, the corrected sampler, shard/provenance/tokenizer hashes and the
+upper bound of 19,073 optimizer updates. The bound corresponds to
+2,499,936,256 targets at 131,072 per update. The recipe is subject to the
+resource gate in B2. Full training starts only after that gate passes.
+The sealed private holdout is identified by manifest digest only.
+
+At the fixed endpoint, compare the new base and accepted Phase 4 in the same
+runtime, using the full original frozen HumanEval and MBPP suites and the
+sealed private Python holdout. Require at least one additional fully passing
+task on the combined public original suites and at least one additional
+fully passing private Python task, with no lost Phase 4 passes in either.
+Report plus-suite results independently without double-counting prompts.
+Require no lost correctness counts in any frozen public or private defensive
+category and no more than +0.02 nats per target on frozen prose-uniform
+windows. Report source-stratified Python and prose loss, but use executable
+correctness and defensive retention as promotion gates. Existing instruction
+and release gates still apply to downstream candidates.
