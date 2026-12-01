@@ -88,8 +88,23 @@ Tesla T4 with PyTorch 2.11.0+cu130, CUDA 13.0, and FP16. Its disposable model
 used an 8-by-512 batch, 455 unmasked targets, and one update. It recorded a
 finite loss of 4.16404 and returned 0 in 10.9 seconds. The accepted checkpoint
 and external training data were absent from the run. This tests runtime
-compatibility for disposable weights. The full two-arm run remains pending.
+compatibility for disposable weights.
 
 The [pinned training configuration](breadth-pilot-kaggle-2026-12-01.json)
 mounts the existing accepted checkpoint and uses the verified source archive.
 No accepted-model update ran in preflight.
+
+## Training result
+
+Private kernel `idowuaye/llmfs-breadth-pilot-20261201` version 1 completed
+the two arms on a Tesla T4 in 31.3 seconds. Both completed 12 updates and
+6,920 unmasked targets. Every per-update target count matched the frozen
+plan for that arm. The initial tensors, RNG, scaler and recipe matched.
+Both downloaded checkpoint hashes matched the
+[training record](breadth-training-2026-12-01.json). Phase 4 remains the
+accepted local checkpoint.
+
+The [matched evaluation configuration](breadth-evaluation-kaggle-2026-12-01.json)
+uses those endpoints and the unchanged base. It verifies the final
+per-update count sequence for each arm before generating, and scores
+interface transfer separately from Python correctness.

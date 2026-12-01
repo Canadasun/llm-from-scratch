@@ -90,4 +90,4 @@ The [breadth pilot](breadth-pilot.md) adds 12 isolated-test-verified Python
 families. Its narrow and broad arms match total supervised tokens and
 the number of updates. The pinned loader rehearsal reproduced byte for byte.
 The CUDA runner and disposable runtime check passed. The bounded two-arm
-training run and endpoint scoring remain.
+training run completed with verified endpoint hashes. Endpoint scoring remains.
