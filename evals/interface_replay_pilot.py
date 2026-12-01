@@ -16,7 +16,7 @@ MODELS = ("base", "solve", "mixed", "mixed_replay")
 BREADTH_MODELS = ("base", "narrow", "broad")
 BREADTH_COUNTS = {
     "narrow": (632, 452, 638, 551, 532, 576, 568, 514, 564, 743, 475, 675),
-    "broad": (588, 594, 680, 530, 606, 619, 517, 623, 589, 437, 611, 526),
+    "broad": (525, 723, 619, 584, 584, 591, 558, 558, 464, 524, 600, 590),
 }
 PAIRS_SHA = "ba5899785d77a2bb34bf643247ef8f8a9ee6c6e48b5ae089a1a983fcc7da558f"
 PLAN_SHA = "fb02ec41f0e0f5bbd19f62182858f6f9aed6c3a52142a086a2699f811306fefa"
