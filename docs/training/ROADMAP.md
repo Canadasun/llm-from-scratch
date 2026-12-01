@@ -4,6 +4,10 @@ The current local checkpoint is ready for manual testing. The research target
 is a project-trained model that improves Python task completion while retaining
 the existing defensive-security and general-language qualification results.
 
+**Current queue** — [Track B fixed-sampler pretraining](TRACK-B-QUEUE.md).
+The roadmap below records completed research stages. Track B preparation
+is the active follow-up.
+
 ```mermaid
 flowchart TD
     A["Accepted Phase 4 baseline · local CLI ready"] --> B["Measure full function exposure in the original sampler"]
