@@ -1,0 +1,25 @@
+{
+  "purpose": "Frozen three-arm interface and technical prose replay pilot; no promotion",
+  "code_slug": "llmfs-code-interface-pilot-20261201",
+  "code_commit": "5f60fb36eabb754405c2313e9bc06a0f0a069bfe",
+  "code_tar_sha256": "71a6888f6c16e1caa5e6401d0644d24af420b6c886ad3989a42ad966a468bf65",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "extra_inputs": {"replay": ["llmfs-interface-replay-tokens-20261201", "replay-tokens.json"]},
+  "steps": [
+    {
+      "name": "three-arm-interface-pilot",
+      "args": [
+        "-m", "training.interface_pilot_train", "train",
+        "--base", "{state}/ckpt.pt",
+        "--plan", "{src}/docs/training/interface-replay-pilot-plan.json",
+        "--pairs", "{src}/docs/training/interface-training-pairs.json",
+        "--tokenizer", "{src}/evals/results/format_probe/tokenizer.json",
+        "--rehearsal", "{src}/docs/training/interface-replay-rehearsal.json",
+        "--packed-prose", "{replay}/replay-tokens.json",
+        "--out", "{work}/interface-endpoints"
+      ],
+      "timeout": 3900
+    }
+  ]
+}

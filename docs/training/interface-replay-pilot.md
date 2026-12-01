@@ -108,3 +108,18 @@ The private worker can consume a compact replay-token artifact instead of
 the entire training text. The loader checks every document and token digest
 against the frozen plan. The compact artifact reproduced all rehearsed
 batches locally. Modifying one replay token caused the loader to reject it.
+
+The [CUDA preflight](interface-replay-cuda-preflight-2026-12-01.json) passed
+in private Kaggle kernel `idowuaye/llmfs-iface-preflight-20261201`, version 1.
+A Tesla T4 and PyTorch 2.11.0+cu130 completed one FP16 update on a disposable
+one-layer model at the planned 8-by-512 batch shape, with 455 visible targets.
+The canary loss was finite at 4.16404 and the subprocess returned 0 after
+16.7 seconds. The job mounted no accepted checkpoint or training inputs.
+This checks the update path with the disposable model. Full-model memory
+and the three actual training endpoints remain unmeasured.
+
+The [pinned training configuration](interface-replay-pilot-kaggle-2026-12-01.json)
+expects a private compact replay file. The verified local replay artifact is
+44,608 bytes with SHA-256
+`066dc506a757c17b9ca0e8f151233c1b8de4c7aff7e28f60681de46b086e05ea`.
+It has yet to be uploaded. No accepted-model updates ran for this stage.

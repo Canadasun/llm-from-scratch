@@ -1,0 +1,9 @@
+{
+  "purpose": "Disposable target-normalized CUDA update; no accepted checkpoint or corpus",
+  "code_slug": "llmfs-code-interface-pilot-20261201",
+  "code_commit": "5f60fb36eabb754405c2313e9bc06a0f0a069bfe",
+  "code_tar_sha256": "71a6888f6c16e1caa5e6401d0644d24af420b6c886ad3989a42ad966a468bf65",
+  "steps": [
+    {"name": "cuda-preflight", "args": ["-m", "training.interface_pilot_train", "preflight"], "timeout": 180}
+  ]
+}
