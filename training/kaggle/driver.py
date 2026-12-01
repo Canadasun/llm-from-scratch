@@ -106,6 +106,10 @@ def cmd_dataset(args):
 
 def cmd_push(args):
     config = json.loads(Path(args.config).read_text())
+    timeout = config.get("kernel_timeout_seconds")
+    if timeout is not None and (type(timeout) is not int
+                                or timeout <= sum(step.get("timeout", 3600) for step in config["steps"])):
+        raise ValueError("kernel timeout must leave time beyond all configured subprocess limits")
     user = username()
     sources = [f"{user}/{config['code_slug']}"]
     for key in ("data_slug", "state_slug"):
@@ -124,7 +128,10 @@ def cmd_push(args):
                 "kernel_sources": [ref for ref, _ in config.get("kernel_inputs", {}).values()],
                 "model_sources": []}
         (stage / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
-        out = kaggle("kernels", "push", "-p", str(stage), "--accelerator", args.accelerator)
+        command = ["kernels", "push", "-p", str(stage), "--accelerator", args.accelerator]
+        if timeout is not None:
+            command.extend(("--timeout", str(timeout)))
+        out = kaggle(*command)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     print(out.strip())

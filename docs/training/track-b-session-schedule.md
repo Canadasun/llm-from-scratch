@@ -53,3 +53,20 @@ artifacts. Only metadata and test reports were downloaded. This verifies
 the handoff path across two jobs using identical runtimes. It does not
 validate migration across hardware or runtime changes. All 51 targeted
 software checks passed.
+
+## First segment launch configuration
+
+The [pinned first segment](track-b-segment-one-kaggle.json) uses the same
+source archive as the successful cross-session smoke test. It starts at
+random initialization and mounts only the pinned code and training shards.
+The trainer deadline is 28,800 seconds. The subprocess and provider limits
+are 29,100 and 29,700 seconds respectively to leave time to verify and make
+the final handoff available. The Kaggle CLI accepts a requested limit subject
+to the provider's global ceiling. Confirm the provider can grant the requested
+session length before relying on it.
+
+The December 1 23:43 UTC quota check showed 27.95 free hours remaining and
+the same December 5 00:00 UTC refresh. The account had not entered the next
+period. The launch configuration passed a local dry run with no remote
+submission. Recheck quota, evaluation reserve and session limits before
+submitting the first production segment.

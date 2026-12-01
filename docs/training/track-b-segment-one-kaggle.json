@@ -1,0 +1,19 @@
+{
+  "purpose": "Track B production-shape first segment from random weights; submit only after verified quota fit",
+  "code_slug": "llmfs-code-track-b-handoff-20261201",
+  "code_commit": "28cc176ea4f5863d539f39b63582020682378485",
+  "code_tar_sha256": "fbc3d8505d1347514b77124944cbbd318e72c1649599faa6ec8b057767749ec9",
+  "data_slug": "llmfs-corpus-v3",
+  "kernel_timeout_seconds": 29700,
+  "steps": [
+    {
+      "name": "track-b-segment-one",
+      "args": [
+        "-m", "training.track_b_session", "--data-dir", "{data}",
+        "--out", "{work}/handoff", "--stop-step", "4768",
+        "--deadline-seconds", "28800"
+      ],
+      "timeout": 29100
+    }
+  ]
+}
