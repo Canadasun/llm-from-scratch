@@ -66,3 +66,8 @@ The [offline diagnosis](function-window-offline-diagnosis.md) verified that the
 same two defensive decisions regressed in both arms and that additional
 recoverable function bodies did not improve test correctness. The next research
 design should control for shared regressions before authorizing a new pilot.
+
+The [retention and interface follow-up](defensive-retention-and-interface-diagnostic.md)
+reproduced the shared defensive regressions by measuring confidence margins and
+verified controls for four new evaluation-only Python families. The next
+measurement can run on the accepted checkpoint before any training trial.
