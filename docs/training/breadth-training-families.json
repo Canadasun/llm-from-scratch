@@ -1,0 +1,204 @@
+{
+  "evidence": {
+    "bounded-clock-overlap": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 4,
+      "reference_sha256": "b2c4b7f443ef473b6819a9ab74bd8d7bad30f1c07b32581668bd8da1a7893cfa"
+    },
+    "cyclic-index-chase": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "reference_sha256": "1e1d353bccf9a18d2833e8e7372650b0d67b6c024bd6d4d473e706d0d9d29690"
+    },
+    "first-fit-bucket-assignment": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 4,
+      "reference_sha256": "808ca1af5b27029d5b30160d1a3938e55b1eeec101665a2d16d2dc224d7b762f"
+    },
+    "grid-border-coordinate-list": {
+      "mutant_cases_passed": 2,
+      "reference_cases": 4,
+      "reference_sha256": "316a4ee857b10f65f4b4d3136e4bfd673197fff7309e8ac97dee3c31c62c04c4"
+    },
+    "matrix-diagonal-sums": {
+      "mutant_cases_passed": 2,
+      "reference_cases": 4,
+      "reference_sha256": "3c21d87a56efbff60aaa393dbc747bb3f7d043891559041dbcfc68824fa05bc4"
+    },
+    "nearest-multiple-tie-down": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 4,
+      "reference_sha256": "8dfd69d81afe6bf18eeca70dc3672b05d2cc69c4920a92ed358e6ceb2e50d8b0"
+    },
+    "polynomial-sparse-coefficient-add": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 4,
+      "reference_sha256": "aa80acca42f25a2f11e6e3c178ef6ff066d582e894912f11a1fb5f36104205af"
+    },
+    "signed-base-digit-fold": {
+      "mutant_cases_passed": 2,
+      "reference_cases": 5,
+      "reference_sha256": "dc59342afae8da1a7c8ae9844cbe3fb241d31790084c0ac1432eb9fd8e0a50fb"
+    },
+    "stable-dictionary-inversion": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "reference_sha256": "889550871f5128e5aa3fe0aca1335effb2b2f8229b1b983c15a52b42ae388dcf"
+    },
+    "stable-parity-partition": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "reference_sha256": "a272c60ddad53bd67568565539c0ac9cd954811aa8b18b54df2c14d02239b2f0"
+    },
+    "strictly-increasing-grid-path": {
+      "mutant_cases_passed": 2,
+      "reference_cases": 4,
+      "reference_sha256": "ce0ffe351e65dd81d4b64b91a5e584c73f166bb22b8413f9106648fcd1a2ef5e"
+    },
+    "weighted-middle-value": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "reference_sha256": "5b6ca6516c0398db7f8e2e752524a235fc9f0fa6fc4f8f15ce54da675763e6d5"
+    }
+  },
+  "excluded_evaluation_families": [
+    "aligned-request-budget",
+    "alternating-sequence-merge",
+    "exact-required-scope-subset",
+    "first-strict-threshold-position",
+    "interface-hysteresis-transitions",
+    "interface-initial-plateau-width",
+    "interface-longest-anchored-word",
+    "interface-wrapped-exclusive-width",
+    "literal-pair-reversal",
+    "nondecreasing-order-check"
+  ],
+  "rows": [
+    {
+      "family": "bounded-clock-overlap",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement overlap_width. For two half-open intervals given by starts and ends, return their intersection length. Treat an interval with its end at or before its start as empty.\nReturn only the complete Python function with this exact signature.\ndef overlap_width(a_start, a_end, b_start, b_end):\n",
+      "response": "def overlap_width(a_start, a_end, b_start, b_end):\n    return max(0, min(a_end, b_end) - max(a_start, b_start))\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "cyclic-index-chase",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement orbit_size. Follow successor indices from the start in a valid list of indices. Return the number of distinct indices visited before the first repeat. Return zero for an empty list.\nReturn only the complete Python function with this exact signature.\ndef orbit_size(successors, start):\n",
+      "response": "def orbit_size(successors, start):\n    if not successors:\n        return 0\n    visited = set()\n    while start not in visited:\n        visited.add(start)\n        start = successors[start]\n    return len(visited)\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "first-fit-bucket-assignment",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement first_fit. Assign positive weights in input order to the first existing bucket whose remaining capacity fits. Open a new bucket otherwise. Return lists of weights in bucket order. Reject any weight above capacity.\nReturn only the complete Python function with this exact signature.\ndef first_fit(weights, capacity):\n",
+      "response": "def first_fit(weights, capacity):\n    buckets = []\n    for weight in weights:\n        if weight > capacity:\n            raise ValueError(\"weight\")\n        for bucket in buckets:\n            if sum(bucket) + weight <= capacity:\n                bucket.append(weight)\n                break\n        else:\n            buckets.append([weight])\n    return buckets\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "grid-border-coordinate-list",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement border_cells. Return row-column pairs around the perimeter of a grid clockwise, starting at the top-left. Report each cell once. If either dimension is nonpositive, return an empty list.\nReturn only the complete Python function with this exact signature.\ndef border_cells(height, width):\n",
+      "response": "def border_cells(height, width):\n    if height <= 0 or width <= 0:\n        return []\n    result = [[0, col] for col in range(width)]\n    result.extend([row, width - 1] for row in range(1, height))\n    if height > 1:\n        result.extend([height - 1, col] for col in range(width - 2, -1, -1))\n    if width > 1:\n        result.extend([row, 0] for row in range(height - 2, 0, -1))\n    return result\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "matrix-diagonal-sums",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement diagonal_sums. For a rectangular list of rows, return the sums on diagonals with a constant row minus column. Return the sums from the top-right diagonal to the bottom-left diagonal. Empty rows give an empty list.\nReturn only the complete Python function with this exact signature.\ndef diagonal_sums(rows):\n",
+      "response": "def diagonal_sums(rows):\n    if not rows or not rows[0]:\n        return []\n    width = len(rows[0])\n    result = [0] * (len(rows) + width - 1)\n    for i, row in enumerate(rows):\n        for j, value in enumerate(row):\n            result[width - 1 + i - j] += value\n    return result\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "nearest-multiple-tie-down",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement nearest_multiple. Round an integer to the nearest multiple of a positive step, choosing the smaller multiple on ties.\nReturn only the complete Python function with this exact signature.\ndef nearest_multiple(value, step):\n",
+      "response": "def nearest_multiple(value, step):\n    low, remainder = divmod(value, step)\n    return (low + int(2 * remainder > step)) * step\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "polynomial-sparse-coefficient-add",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement add_sparse. Add two sparse polynomials represented by dictionaries with string exponents and integer coefficients. Return a new dictionary and omit all zero coefficients.\nReturn only the complete Python function with this exact signature.\ndef add_sparse(left, right):\n",
+      "response": "def add_sparse(left, right):\n    result = dict(left)\n    for exponent, coefficient in right.items():\n        result[exponent] = result.get(exponent, 0) + coefficient\n    return {exponent: coefficient for exponent, coefficient in result.items() if coefficient}\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "signed-base-digit-fold",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement fold_digits. Convert a nonempty string of ASCII digits to an integer in the given base (2 through 10). Raise ValueError for an invalid base, empty string, or a digit outside the base.\nReturn only the complete Python function with this exact signature.\ndef fold_digits(text, base):\n",
+      "response": "def fold_digits(text, base):\n    if not 2 <= base <= 10 or not text:\n        raise ValueError(\"base or digits\")\n    total = 0\n    for char in text:\n        digit = ord(char) - ord(\"0\")\n        if not 0 <= digit < base:\n            raise ValueError(\"digit\")\n        total = total * base + digit\n    return total\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "stable-dictionary-inversion",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement invert_groups. Invert a mapping of string keys to string values into a mapping from values to lists of keys. Preserve input order within each key list.\nReturn only the complete Python function with this exact signature.\ndef invert_groups(mapping):\n",
+      "response": "def invert_groups(mapping):\n    result = {}\n    for key, value in mapping.items():\n        result.setdefault(value, []).append(key)\n    return result\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "stable-parity-partition",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement parity_partition. Return a list with the even integers before the odd integers, preserving order in both groups.\nReturn only the complete Python function with this exact signature.\ndef parity_partition(values):\n",
+      "response": "def parity_partition(values):\n    even, odd = [], []\n    for value in values:\n        (odd if value % 2 else even).append(value)\n    return even + odd\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "strictly-increasing-grid-path",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement count_increasing_paths. For a nonempty rectangular integer grid, count paths from top-left to bottom-right using right and down moves, where each move must strictly increase the value. A single cell has one path.\nReturn only the complete Python function with this exact signature.\ndef count_increasing_paths(grid):\n",
+      "response": "def count_increasing_paths(grid):\n    cols = len(grid[0])\n    counts = [0] * cols\n    for row, values in enumerate(grid):\n        for col, value in enumerate(values):\n            above = counts[col] if row and grid[row - 1][col] < value else 0\n            left = counts[col - 1] if col and values[col - 1] < value else 0\n            counts[col] = above + left + int(row == 0 and col == 0)\n    return counts[-1]\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    },
+    {
+      "family": "weighted-middle-value",
+      "licences": [
+        "MIT"
+      ],
+      "prompt": "Implement weighted_middle. Given sorted [value, positive weight] pairs, return the first value whose cumulative weight is at least half the total weight. Return None if there are no pairs.\nReturn only the complete Python function with this exact signature.\ndef weighted_middle(pairs):\n",
+      "response": "def weighted_middle(pairs):\n    total = sum(weight for _, weight in pairs)\n    cumulative = 0\n    for value, weight in pairs:\n        cumulative += weight\n        if 2 * cumulative >= total:\n            return value\n    return None\n",
+      "source": "data/breadth_pilot_tasks.py",
+      "split": "train"
+    }
+  ],
+  "sandbox": {
+    "available": true,
+    "detail": "sandbox executed the canary function correctly",
+    "status": "passed"
+  },
+  "schema": "python_breadth_training_v1"
+}

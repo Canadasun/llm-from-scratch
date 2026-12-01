@@ -1,0 +1,76 @@
+# Frozen Python curriculum breadth pilot
+
+The previous interface and replay pilot retained defensive decisions but
+improved neither functional Python nor interface transfer. This comparison
+tests whether greater problem-family coverage helps at the same total
+supervised token budget.
+
+## Training inputs
+
+The [verified training families](breadth-training-families.json) add 12
+project-authored MIT Python problems. They span numeric conversion, packing,
+interval intersection, collection transformations, graph traversal, and
+grid algorithms. All 49 reference cases passed in the network-disabled
+Linux sandbox. Each plausible incorrect implementation failed at least
+one test. Expected exceptions and argument preservation were included
+where applicable.
+
+The builder checks names, family identifiers, and normalized Python bodies
+against the earlier authored curriculum and ten frozen diagnostic families.
+A manual review against the first-25 HumanEval and MBPP screens removed
+three closely related drafts before freezing. Across the 24 scheduled rows,
+no normalized 13-token sequence matched the 542 reference records in the
+pinned public benchmark export. Its SHA-256 is
+`8989fe91dad4261e0c65c729f32330c3d4605049e78426076122350487fd7d61`.
+These checks cannot establish absence of all semantic overlap or prior
+pretraining contamination. The frozen diagnostic and benchmark families
+remain evaluation-only.
+
+| Input | SHA-256 |
+| --- | --- |
+| Verified new training families | `5d5a017906c8eca175dfd35528dc2a8a8c4bac0e839edb21a4ce651610bc165a` |
+| Matched breadth plan | `81ec74c9657911b1838fbf3fcaf646be3447992587cfddf98492db9c790d7d22` |
+
+## Fixed comparison
+
+| Arm | Distinct training families | Examples | Unmasked targets |
+| --- | ---: | ---: | ---: |
+| Narrow control | 12 existing | 96 | 6,920 |
+| Broad treatment | 12 existing plus 12 new | 96 | 6,920 |
+
+The [frozen schedule](breadth-pilot-plan.json) uses the same solve instruction,
+exact-signature prompt format and response-only targets in both arms.
+Breadth replaces 48 of 96 examples with newly authored families. Treatment
+includes each family two to six times. Control includes each existing family
+eight times. Both arms have 12 optimizer attempts, batches of eight, a
+fixed padded context of 512, and no replay. Each batch normalizes loss by
+its unmasked targets. Per-update target counts differ because complete
+responses vary in length. Total target counts match exactly. For a
+fixed-exposure comparison, breadth and fewer repetitions of existing
+families form one intervention.
+
+Initialize from the checksum-verified accepted Phase 4 model with seed
+1337, fresh AdamW state, and the same CUDA device, precision and runtime.
+Use beta values 0.9 and 0.95, weight decay 0.1, clipping 1.0, peak LR 1e-5,
+two warmup steps and cosine decay to 1e-6. Stop at 12 attempts or 20 minutes
+per arm. Reject skipped updates, nonfinite values, drift from the frozen
+schedule, and incomplete endpoints.
+
+## Decision rules
+
+Apply the [existing Python and retention gates](interface-replay-pilot.md#predeclared-gates)
+to the broad candidate against the unchanged base and the narrow control.
+Keep the frozen independent diagnostic and first-25 HumanEval and MBPP
+screens, with no prompt or threshold selection after scoring. Supplied-body
+transfer contributes only to the interface gate. All required gates must
+pass before qualification. If any fail, keep the accepted Phase 4 model.
+The gate is stringent for a single, small pilot. No larger run follows from
+a failure without a new hypothesis.
+
+## Rehearsal
+
+The CPU dry run used the checksum-verified Phase 4 checkpoint. The
+[rehearsal report](breadth-pilot-rehearsal.json) binds both masked batch
+streams and verifies identical initial model and RNG states. Each schedule
+delivered exactly 12 planned batches and 6,920 targets. The dry run made
+zero updates. The CUDA update runner and its runtime check precede training.

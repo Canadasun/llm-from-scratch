@@ -85,3 +85,8 @@ verified replay hashes. The target-normalized update runner and disposable CUDA 
 All three arms completed and were evaluated in Linux isolation. Both mixed
 arms retained defensive scores and failed the interface and Python improvement
 gates. The pilot is closed and Phase 4 remains the accepted checkpoint.
+
+The [breadth pilot](breadth-pilot.md) adds 12 isolated-test-verified Python
+families. Its narrow and broad arms match total supervised tokens and
+the number of updates. The pinned loader rehearsal reproduced byte for byte.
+The CUDA runner and its runtime check remain.
