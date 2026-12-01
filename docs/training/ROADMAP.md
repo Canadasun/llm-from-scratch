@@ -61,3 +61,8 @@ canary passed their checks. Both free-GPU training arms completed with matching
 initial state and verified endpoint hashes. Isolated endpoint scoring found
 no functional gain and a shared prompt-injection regression. The pilot is
 closed, and the accepted base remains the local testing checkpoint.
+
+The [offline diagnosis](function-window-offline-diagnosis.md) verified that the
+same two defensive decisions regressed in both arms and that additional
+recoverable function bodies did not improve test correctness. The next research
+design should control for shared regressions before authorizing a new pilot.
