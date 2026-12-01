@@ -69,6 +69,17 @@ def load(args):
     return output, tokenizer
 
 
+def batch_report(updates):
+    inputs, labels = hashlib.sha256(), hashlib.sha256()
+    counts = []
+    for x, y in updates:
+        inputs.update(x.numpy().astype("<i8").tobytes())
+        labels.update(y.numpy().astype("<i8").tobytes())
+        counts.append(int(y.ne(-100).sum()))
+    return {"inputs_sha256": inputs.hexdigest(), "targets_sha256": labels.hexdigest(),
+            "targets_by_update": counts, "targets": sum(counts), "planned_updates": len(updates)}
+
+
 def rehearse(args):
     batches, tokenizer = load(args)
     arms = {}
@@ -77,16 +88,8 @@ def rehearse(args):
             model, _, cfg = warm_start(args.base, BASE_SHA, tokenizer, "cpu", 1337)
             if cfg["block_size"] < CONTEXT:
                 raise ValueError("accepted model context is too small")
-            inputs, labels = hashlib.sha256(), hashlib.sha256()
-            counts = []
-            for x, y in updates:
-                inputs.update(x.numpy().astype("<i8").tobytes())
-                labels.update(y.numpy().astype("<i8").tobytes())
-                counts.append(int(y.ne(-100).sum()))
-            arms[arm] = {"initial_tensors_sha256": tensor_digest(model),
-                         "initial_rng_sha256": hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest(),
-                         "inputs_sha256": inputs.hexdigest(), "targets_sha256": labels.hexdigest(),
-                         "targets_by_update": counts, "targets": sum(counts), "planned_updates": len(updates)}
+            arms[arm] = {**batch_report(updates), "initial_tensors_sha256": tensor_digest(model),
+                         "initial_rng_sha256": hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest()}
             del model
     for field in ("initial_tensors_sha256", "initial_rng_sha256", "targets", "planned_updates"):
         if arms["narrow"][field] != arms["broad"][field]:

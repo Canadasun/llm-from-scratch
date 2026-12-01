@@ -91,7 +91,7 @@ def verify_rehearsal(path, batches):
     return report["arms"]
 
 
-def train_arm(arm, args, batches, tokenizer, evidence, root):
+def train_arm(arm, args, batches, tokenizer, evidence, root, *, plan_sha=PLAN_SHA, rehearsal_sha=REHEARSAL_SHA):
     start = time.monotonic()
     model, _, model_cfg = warm_start(args.base, BASE_SHA, tokenizer, args.device, MODEL_SEED)
     initial = tensor_digest(model)
@@ -126,8 +126,8 @@ def train_arm(arm, args, batches, tokenizer, evidence, root):
     if any(not bool(torch.isfinite(param).all()) for param in model.parameters()):
         raise RuntimeError("endpoint contains nonfinite weights")
     meta = {"arm": arm, "step": ATTEMPTS, "target_tokens": EXPECTED_TARGETS,
-            "parent_checkpoint_sha256": BASE_SHA, "plan_sha256": PLAN_SHA,
-            "rehearsal_sha256": REHEARSAL_SHA, "optimizer_resume_available": False}
+            "parent_checkpoint_sha256": BASE_SHA, "plan_sha256": plan_sha,
+            "rehearsal_sha256": rehearsal_sha, "optimizer_resume_available": False}
     path = root / f"{arm}.pt"
     atomic_save({"model_cfg": model_cfg, "model_state": model.state_dict(),
                  "tokenizer": tokenizer.to_dict(), "training": meta}, path)
