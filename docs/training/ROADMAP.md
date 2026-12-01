@@ -77,3 +77,7 @@ completed all 12 responses. Three recovered bodies reached functional checks
 and none passed. All four interface-transfer responses failed syntax. Use
 these separate weaknesses to define the next training hypothesis and keep
 every acceptance gate in place.
+
+The [interface and replay pilot](interface-replay-pilot.md) now has verified
+training examples, an exact token-matched replay plan, and frozen gates.
+Rehearse the three schedules before allocating any update budget.

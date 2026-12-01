@@ -1,0 +1,85 @@
+# Frozen Python interface and technical-prose replay pilot
+
+The accepted-model diagnostic found interface failures and wrong results after
+interface recovery. This pilot asks whether explicit rename-and-preserve prompts
+improve interface transfer, and whether replacing a fixed share of supervised
+targets with independent technical-prose replay retains defensive behavior.
+
+## Verified inputs
+
+The [training prompt pairs](interface-training-pairs.json) adapt 12 previously
+authored MIT-licensed Python training families. Each pair has a specification-only
+prompt and a rename-and-preserve prompt with an identical response target.
+The response uses the requested new name. References passed all 60 cases in
+Linux isolation, including expected exceptions and argument preservation.
+Each targeted incorrect implementation failed at least one case.
+
+The ten evaluation-side families from the two project diagnostics are excluded.
+The builder checks family identity, function names, and exact body AST overlap.
+This check does not establish absence of semantic overlap. The task families
+were already used in earlier research and support a narrow format comparison.
+They do not provide new curriculum breadth.
+
+The [frozen order and replay plan](interface-replay-pilot-plan.json) uses 24
+distinct training-only RFC/NIST prose documents across two corpus groups,
+12 per group. Each replay slice has a 64-token prefix and a target length
+equal to the supervised response it replaces. Selection verified the entire
+pinned training file. The plan includes document and token digests alongside
+training row coordinates. It contains zero prose text. The two groups limit
+the diversity of the replay conclusion.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Training prompt pairs | `ba5899785d77a2bb34bf643247ef8f8a9ee6c6e48b5ae089a1a983fcc7da558f` |
+| Order and replay plan | `fb02ec41f0e0f5bbd19f62182858f6f9aed6c3a52142a086a2699f811306fefa` |
+
+## Matched arms and budget
+
+| Arm | Supervised input | Technical-prose replay |
+| --- | --- | --- |
+| Solve control | Specification prompts in all slots | Zero |
+| Mixed prompts | 48 solution and 48 interface-transfer slots | Zero |
+| Mixed prompts with replay | Same mixed schedule for 72 retained slots | Replace 24 fixed slots with 1,881 prose targets |
+
+Each arm starts at the unchanged verified Phase 4 checkpoint with fresh
+AdamW state and matching initialization and model RNG. Use the exact slot
+order, eight epochs, eight examples per optimizer attempt and a maximum of
+12 attempts. Each arm has exactly 6,920 supervised or replay targets.
+Use a fixed padded context of 512, padding and prompt targets masked. Within
+each attempt, normalize the summed loss by the total unmasked target count.
+Use AdamW beta values 0.9 and 0.95, weight decay 0.1, clipping 1.0, peak
+LR 1e-5, two warmup steps and cosine decay to 1e-6. Run all arms in the same
+deterministic free-GPU environment, with a 20-minute cap per arm. A skipped
+update, nonfinite value, mismatched replay hash or unequal target budget
+invalidates the comparison. Do not extend this tiny mechanism screen.
+
+The mixed versus solve comparison holds target tokens fixed and varies only
+the prompts. The replay comparison replaces some Python exposure with prose
+at fixed total target count. It measures that tradeoff and cannot identify an
+effect of prose independent of the reduced Python exposure.
+
+## Predeclared gates
+
+At the fixed endpoint, score the unchanged base and all three arms on the
+existing frozen diagnostics with the same inference settings. Execute
+generated code only in the isolated Linux evaluator.
+
+- **Interface mechanism:** The mixed arm must produce at least two verified
+  body-preserving renames on the four independent interface tasks and beat
+  the solve control. In both comparisons, require the correct name,
+  signature, unchanged body AST and all functional cases.
+- **Candidate correctness:** Require at least three additional original
+  HumanEval or MBPP completion passes versus the unchanged base and solve
+  control, with zero lost base passes. Retain existing chat passes and
+  require at least one new fully passing independent solution or body task.
+  Supplied-answer interface transfer never counts toward this gate.
+- **Retention:** Require every frozen defensive category to meet or exceed
+  the unchanged base and prose-uniform loss at most 0.02 nats/target above
+  base. Report margin movements on all existing behavior items. Compare
+  the replay arm to the mixed arm using integer category scores and margins.
+  Keep the two previously regressed items and paraphrases outside training.
+- **Decision:** Advance a candidate only after all applicable gates pass.
+  The pilot result alone does not qualify a model. Otherwise keep Phase 4.
+
+The inputs and decision rules are frozen. The paired loader, target-count
+rehearsal, and runtime checks precede any model updates.
