@@ -80,4 +80,6 @@ every acceptance gate in place.
 
 The [interface and replay pilot](interface-replay-pilot.md) now has verified
 training examples, an exact token-matched replay plan, and frozen gates.
-Rehearse the three schedules before allocating any update budget.
+The three-arm rehearsal passed with identical per-update target counts and
+verified replay hashes. The target-normalized update runner and CUDA checks
+precede the bounded pilot.

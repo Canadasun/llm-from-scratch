@@ -83,3 +83,14 @@ generated code only in the isolated Linux evaluator.
 
 The inputs and decision rules are frozen. The paired loader, target-count
 rehearsal, and runtime checks precede any model updates.
+
+## Rehearsal result
+
+The [rehearsal report](interface-replay-rehearsal.json) reproduced byte for byte
+on the accepted Phase 4 checkpoint. All three arms loaded identical weights
+and initial CPU RNG state. Each arm had 12 batches with identical unmasked
+target counts at every update and 6,920 targets in total. Solve and mixed had
+identical per-example response labels after removing the prompts and padding.
+The replay arm matched all 72 retained supervised slots and verified the
+document and token digests for all 24 replacements. It accounted for 1,881
+prose targets. The dry run performed zero weight updates.
