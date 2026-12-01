@@ -126,3 +126,38 @@ multi-period free schedule or benchmark a faster free runtime with exact
 resume checks. A smaller token budget needs a separately frozen design
 and comparison. Do not quietly reduce the target, bypass retention
 checks, or draw on paid compute.
+
+## B2 faster-runtime follow-up
+
+Both deterministic memory-efficient attention trials passed all seven exact
+resume comparisons with math fallback disabled. The same GPUs, model shape,
+strict update checks, and batch recipe were used. The result establishes
+same-backend resume. Math and efficient kernels may produce different
+training trajectories, so a future run must pin one backend for every
+segment. Neither trial retained its disposable checkpoints.
+
+| Rehearsal | Steady targets/sec | End-to-end targets/sec | Full-budget hours at steady rate |
+| --- | ---: | ---: | ---: |
+| Eight updates, math | 10,709 | 9,255 | 64.84 |
+| Eight updates, efficient | 29,838 | 21,056 | 23.27 |
+| 32 updates, efficient | 26,883 | 24,658 | 25.83 |
+
+The 32-update rehearsal took 170.1 seconds uninterrupted and 184.9 seconds
+across the two 16-update segments. End-to-end includes startup, validation
+and checkpoint writes. The extra 14.8 seconds captures the additional
+segment's full overhead. Extrapolating the uninterrupted end-to-end rate
+gives **28.16 hours** for training. Longer training sessions could amortize
+some overhead, and sustained provider throughput can vary.
+
+The account showed **28.00 verified free hours remaining** after both
+benchmarks. The end-to-end projection exceeds that balance before accounting
+for evaluation. B2 therefore remains blocked. Use the efficient backend for
+subsequent planning, verify quota across periods and reserve capacity for
+evaluation, and bind the backend and optimizer state in every durable
+resume artifact. The next listed quota refresh was December 5 at 00:00 UTC.
+No full pretraining started.
+
+[Eight-update configuration](track-b-efficient-kaggle.json) ·
+[Eight-update evidence](track-b-efficient-result.json) ·
+[32-update configuration](track-b-sustained-kaggle.json) ·
+[32-update evidence](track-b-sustained-result.json)
