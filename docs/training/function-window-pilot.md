@@ -137,3 +137,20 @@ throughput and both pilot endpoints remain unmeasured.
 
 The [pinned training configuration](function-window-pilot-kaggle-2026-11-30.json)
 is ready for the bounded two-arm run. The candidate gate remains pending.
+
+## Paired training result
+
+Private Kaggle kernel `idowuaye/llmfs-function-pilot-20261130`, version 1,
+completed the [pinned training configuration](function-window-pilot-kaggle-2026-11-30.json)
+in 501.0 seconds on a Tesla T4. Both arms finished 64 updates and consumed
+2,097,152 target tokens each. Initial weights, RNG, scaler, precision and
+recipe matched. The returned checkpoints matched both hashes in the
+[training evidence](function-window-training-2026-11-30.json). The accepted
+checkpoint retained its pinned digest.
+
+The [endpoint inference configuration](function-window-evaluation-kaggle-2026-11-30.json)
+attaches these training outputs by private Kaggle kernel reference, verifies
+both checkpoint hashes, and regenerates the three comparators in the same
+runtime. The published first-25 screen uses the combined frozen HumanEval and
+MBPP base suites, with their plus variants reported separately. No checkpoints
+are committed, and the accepted base stays in use pending all gates.

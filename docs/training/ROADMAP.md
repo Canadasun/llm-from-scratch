@@ -57,4 +57,5 @@ The [complete-function exposure pilot](function-window-pilot.md) freezes the
 matched window plan, bounded recipe, and outcome gates. The preparation gate
 passed with 512 matched documents. The Stage 4 loader and deterministic
 batch rehearsal are complete. The bounded update runner and disposable CUDA
-canary passed their checks. The two-arm free-GPU run and endpoint scoring remain.
+canary passed their checks. Both free-GPU training arms completed with matching
+initial state and verified endpoint hashes. Endpoint scoring remains.

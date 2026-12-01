@@ -1,0 +1,115 @@
+{
+  "arms": {
+    "control": {
+      "arm": "control",
+      "checkpoint_sha256": "4a750540206f1d2e6482a6412eb677f0701cba4670af3797c2b412da7dfa04c1",
+      "final_tensor_sha256": "c25ad433d5bdfb3f338fd6cdc1b2917e233489cabee56d8222f2703241ece6f6",
+      "initial": {
+        "cpu_rng": "9d3cffaa39e847c67b0d6fe058bd13535ee0548a149b010b0e2b8bc92505c724",
+        "cuda_rng": "4df4b098a0c96a77a64bd4a2c18e60ea9b29d4b24ffd3475729e6bc013fc40cd",
+        "precision": "float16",
+        "scaler": {
+          "_growth_tracker": 0,
+          "backoff_factor": 0.5,
+          "growth_factor": 2.0,
+          "growth_interval": 2000,
+          "scale": 1024.0
+        },
+        "tensors": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78"
+      },
+      "optimizer_resume_available": false,
+      "pair_plan_sha256": "374d3d5ffb492272bcb6dae831aa7fc72fe208f7fe35c5ef197a7d943122d6b5",
+      "parent_checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+      "recipe": {
+        "batch_size": 8,
+        "beta2": 0.95,
+        "block_size": 1024,
+        "bpe_train_chars": 500000,
+        "doc_aligned": true,
+        "dropout": 0.0,
+        "eval_interval": 200,
+        "eval_iters": 20,
+        "grad_accum_steps": 4,
+        "grad_clip": 1.0,
+        "learning_rate": 1e-05,
+        "lr_decay_iters": 64,
+        "lr_schedule": "cosine",
+        "max_iters": 64,
+        "min_lr_ratio": 0.1,
+        "n_embd": 640,
+        "n_head": 10,
+        "n_layer": 12,
+        "out_dir": "checkpoints",
+        "sampling_mode": "uniform_windows_v1",
+        "seed": 1337,
+        "tokenizer": "bpe_code",
+        "val_split": 0.1,
+        "vocab_size": 16384,
+        "warmup_iters": 8,
+        "weight_decay": 0.1
+      },
+      "step": 64,
+      "target_tokens": 2097152
+    },
+    "treatment": {
+      "arm": "treatment",
+      "checkpoint_sha256": "b2e547284f5878144fd7670197e2c52d966bb7dee9fa55304723ff92c92c9474",
+      "final_tensor_sha256": "96719897ef1c25cc6bfc5aa6eb355f9e9ddae2d91a3147e5c6d706d313c98c2a",
+      "initial": {
+        "cpu_rng": "9d3cffaa39e847c67b0d6fe058bd13535ee0548a149b010b0e2b8bc92505c724",
+        "cuda_rng": "4df4b098a0c96a77a64bd4a2c18e60ea9b29d4b24ffd3475729e6bc013fc40cd",
+        "precision": "float16",
+        "scaler": {
+          "_growth_tracker": 0,
+          "backoff_factor": 0.5,
+          "growth_factor": 2.0,
+          "growth_interval": 2000,
+          "scale": 1024.0
+        },
+        "tensors": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78"
+      },
+      "optimizer_resume_available": false,
+      "pair_plan_sha256": "374d3d5ffb492272bcb6dae831aa7fc72fe208f7fe35c5ef197a7d943122d6b5",
+      "parent_checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+      "recipe": {
+        "batch_size": 8,
+        "beta2": 0.95,
+        "block_size": 1024,
+        "bpe_train_chars": 500000,
+        "doc_aligned": true,
+        "dropout": 0.0,
+        "eval_interval": 200,
+        "eval_iters": 20,
+        "grad_accum_steps": 4,
+        "grad_clip": 1.0,
+        "learning_rate": 1e-05,
+        "lr_decay_iters": 64,
+        "lr_schedule": "cosine",
+        "max_iters": 64,
+        "min_lr_ratio": 0.1,
+        "n_embd": 640,
+        "n_head": 10,
+        "n_layer": 12,
+        "out_dir": "checkpoints",
+        "sampling_mode": "uniform_windows_v1",
+        "seed": 1337,
+        "tokenizer": "bpe_code",
+        "val_split": 0.1,
+        "vocab_size": 16384,
+        "warmup_iters": 8,
+        "weight_decay": 0.1
+      },
+      "step": 64,
+      "target_tokens": 2097152
+    }
+  },
+  "qualification": "pending",
+  "runtime": {
+    "canary_loss": 4.170074462890625,
+    "cuda": "13.0",
+    "device": "Tesla T4",
+    "precision": "float16",
+    "torch": "2.11.0+cu130"
+  },
+  "schema": "function_window_pilot_training_v1"
+}
