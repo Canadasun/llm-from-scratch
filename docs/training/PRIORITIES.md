@@ -9,8 +9,9 @@ See the [completion roadmap](ROADMAP.md) for the current stage and its evidence.
 
 ## Active queue
 
-[Track B](TRACK-B-QUEUE.md) is the next research work. Freeze and rehearse
-fresh random-initialization pretraining with the corrected uniform sampler.
+[Track B](TRACK-B-QUEUE.md) is the active research work. The frozen recipe and
+exact-resume rehearsal passed. Resolve the measured free-GPU capacity gap
+before launching the full fixed-sampler run.
 The previous warm-start pilots and format diagnostics are complete. Use
 their evidence to inform controls and keep their frozen tests outside
 training.

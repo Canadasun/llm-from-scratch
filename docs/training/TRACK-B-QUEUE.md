@@ -1,7 +1,7 @@
 # Track B queue · fixed-sampler base pretraining
 
-**Status** — Queued December 1, 2026. The preparation checks are next.
-No pretraining job has been submitted.
+**Status** — B0 and B1 passed on December 1, 2026. B2 is blocked by
+verified free-GPU availability. No full pretraining job has been submitted.
 
 ## Decision and evidence
 
@@ -87,3 +87,42 @@ category and no more than +0.02 nats per target on frozen prose-uniform
 windows. Report source-stratified Python and prose loss, but use executable
 correctness and defensive retention as promotion gates. Existing instruction
 and release gates still apply to downstream candidates.
+
+## B0–B2 verification result
+
+B0 pinned the corpus, tokenizer, architecture, budget, and evaluation rules.
+Local checks verified the public benchmark and private holdout digests and
+all 320 source-stratified validation window coordinates. The private holdout
+stayed local. The sampler audit verified 631,208,005 legal training window
+starts over 631,218,245 shard tokens. Each window lies within a physical shard.
+
+B1 passed the [private CUDA rehearsal](track-b-rehearsal-kaggle.json), kernel
+`idowuaye/llmfs-track-b-rehearsal-20261201` version 1. The full-shape 70M model
+ran eight updates on one Tesla T4 from random initialization and matched
+a four-plus-four segmented run. All seven model, optimizer, scaler, RNG,
+and validation-state comparisons matched exactly. The checkpoint files
+have different whole-file digests because the run configuration records
+different output directories. The rehearsal verified each file's own
+digest. There were no skipped updates under strict accounting. The
+[CUDA evidence](track-b-cuda-result.json) records the verified states.
+Disposable weights were removed, and the Phase 4 checkpoint hash stayed
+unchanged. All 72 required targeted software tests ran and passed.
+
+B2 **failed the current free-allocation fit check**. The short rehearsal's
+steady-update median was 10,709 targets per second. The target budget
+projects to 64.84 GPU-hours before validation, checkpoint and cross-session
+overhead. The uninterrupted path took 113.3 seconds; the combined segmented
+path took 130.2 seconds. The 16.9-second difference includes an extra
+checkpoint write, startup, shard verification and resume. It is not a
+checkpoint-only measurement. This short-run estimate may differ from
+sustained throughput.
+
+The free allocation query after B1 showed 28.16 GPU-hours remaining of
+30.00, with the next refresh listed as 2026-12-05 00:00 UTC. The frozen
+budget would need at least three weekly allocations at the measured rate,
+before allowing for evaluation. Only the current balance was verified.
+No full training was submitted. The next B2 action is to verify a funded
+multi-period free schedule or benchmark a faster free runtime with exact
+resume checks. A smaller token budget needs a separately frozen design
+and comparison. Do not quietly reduce the target, bypass retention
+checks, or draw on paid compute.
