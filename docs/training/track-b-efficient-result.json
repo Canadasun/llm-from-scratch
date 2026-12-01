@@ -1,0 +1,86 @@
+{
+  "attention_backend": "efficient",
+  "comparisons": {
+    "batch_rng_state": true,
+    "best_val_loss": true,
+    "cuda_rng_state": true,
+    "model_state": true,
+    "optimizer_state": true,
+    "rng_state": true,
+    "scaler_state": true
+  },
+  "corpus_sha256": "948c3e8df13c651f0d2d58b01efc5d7c78520501844686dddf32b4681a55b139",
+  "coverage": {
+    "train": {
+      "legal_starts": 631208005,
+      "tokens": 631218245
+    },
+    "val": {
+      "legal_starts": 8000182,
+      "tokens": 8001206
+    }
+  },
+  "cuda": "13.0",
+  "extra_segment_elapsed_seconds": 9.0,
+  "gpu": "Tesla T4",
+  "gpu_count": 2,
+  "interruption_status": {
+    "amp_dtype": "float16",
+    "best_val_loss": null,
+    "ckpt_sha256": "1078cddf167abc527a24ed8bff8d7d9d01838bfc33198f4593d04a39f8a3562b",
+    "completed_steps": 4,
+    "data_kind": "shards",
+    "data_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+    "device": "cuda",
+    "elapsed_seconds": 28.0,
+    "max_iters": 8,
+    "resumed_from_step": null,
+    "sampling_mode": "uniform_windows_v1",
+    "state": "stop-at-step",
+    "tokens_per_step": 131072
+  },
+  "median_steady_step_targets_per_second": 29838.0,
+  "projected_compute_hours_without_overhead": 23.27323338621147,
+  "rehearsal_processed_targets": 2097152,
+  "resume_status": {
+    "amp_dtype": "float16",
+    "best_sha256": "8ba960b07fe61878cddc816c2fcaed4ddf5357f03dd7d67a982dc46439f72d14",
+    "best_val_loss": 9.231389999389648,
+    "ckpt_sha256": "881ca3492733b8a675678306ade519e8862afc715bdd928f0bc2a86067ea6cce",
+    "completed_steps": 8,
+    "data_kind": "shards",
+    "data_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+    "device": "cuda",
+    "elapsed_seconds": 30.8,
+    "max_iters": 8,
+    "resumed_from_step": 4,
+    "sampling_mode": "uniform_windows_v1",
+    "state": "completed",
+    "tokens_per_step": 131072
+  },
+  "run_targets_cap": 2499936256,
+  "run_updates_cap": 19073,
+  "schema": "track_b_cuda_rehearsal_v1",
+  "shard_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+  "tokenizer_sha256": "bcefb776782e7c728c19a39376746bf94816700f9ce2c4b4513a09122d5e10ac",
+  "tokens_per_update": 131072,
+  "torch": "2.11.0+cu130",
+  "updates_per_path": 8,
+  "whole_path_targets_per_second_including_overhead": 21055.74297188755,
+  "whole_status": {
+    "amp_dtype": "float16",
+    "best_sha256": "8ba960b07fe61878cddc816c2fcaed4ddf5357f03dd7d67a982dc46439f72d14",
+    "best_val_loss": 9.231389999389648,
+    "ckpt_sha256": "201d661af777d3d2becfcebd29b2aca1b9da9444c9600450a7776f7e001b8048",
+    "completed_steps": 8,
+    "data_kind": "shards",
+    "data_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+    "device": "cuda",
+    "elapsed_seconds": 49.8,
+    "max_iters": 8,
+    "resumed_from_step": null,
+    "sampling_mode": "uniform_windows_v1",
+    "state": "completed",
+    "tokens_per_step": 131072
+  }
+}

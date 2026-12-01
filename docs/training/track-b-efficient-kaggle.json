@@ -1,0 +1,17 @@
+{
+  "purpose": "Compare a deterministic memory-efficient attention rehearsal on the existing free worker",
+  "code_slug": "llmfs-code-track-b-efficient-20261201",
+  "code_commit": "401c114951abada1dd9b896516b939739c3124e3",
+  "code_tar_sha256": "52d5ac886383d4b679328c7991f3aeaa4db17d01aeb8257a1ee79b9dc933b932",
+  "data_slug": "llmfs-corpus-v3",
+  "steps": [
+    {
+      "name": "efficient-exact-resume",
+      "args": [
+        "-m", "training.track_b_rehearsal", "--attention", "efficient",
+        "--data-dir", "{data}", "--out", "{work}/track-b-efficient.json"
+      ],
+      "timeout": 1200
+    }
+  ]
+}

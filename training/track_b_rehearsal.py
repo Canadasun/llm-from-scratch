@@ -25,7 +25,6 @@ ACCUM = 16
 TOTAL_UPDATES = 19073
 TOKENS_PER_UPDATE = CONTEXT * BATCH * ACCUM
 REHEARSAL_UPDATES = 8
-CUT = 4
 MODEL = {"block_size": CONTEXT, "n_layer": 12, "n_head": 10, "n_embd": 640, "dropout": 0.0, "vocab_size": 16384}
 
 
@@ -89,30 +88,33 @@ def rehearsal_runtime(attention):
         yield
 
 
-def run(data_dir, attention="math"):
+def run(data_dir, attention="math", *, updates=REHEARSAL_UPDATES):
     if not torch.cuda.is_available():
         raise RuntimeError("Track B rehearsal requires CUDA")
+    if updates not in (8, 32):
+        raise ValueError("use an approved bounded rehearsal size")
+    cut = updates // 2
     data = verify_schedule(data_dir)
     common = ["--preset", "gpu_base", "--device", "cuda", "--data-dir", str(data_dir),
               "--expect-data-sha256", SHARD_SHA, "--sampling-mode", "uniform_windows_v1",
               "--strict-updates", "--batch-size", str(BATCH), "--grad-accum-steps", str(ACCUM),
-              "--learning-rate", "0.0006", "--warmup-iters", "1000", "--max-iters", str(REHEARSAL_UPDATES),
+              "--learning-rate", "0.0006", "--warmup-iters", "1000", "--max-iters", str(updates),
               "--lr-decay-iters", str(TOTAL_UPDATES), "--eval-iters", "2", "--eval-interval", "1000",
               "--checkpoint-interval", "1000", "--log-interval", "1"]
     with rehearsal_runtime(attention), tempfile.TemporaryDirectory(prefix="track-b-rehearsal-") as temp:
         root = Path(temp)
         whole, first, resumed = (root / name for name in ("whole", "first", "resumed"))
         train.main([*common, "--out-dir", str(whole)])
-        train.main([*common, "--out-dir", str(first), "--stop-at-step", str(CUT)])
-        first_status, interrupted = read_endpoint(first, CUT)
+        train.main([*common, "--out-dir", str(first), "--stop-at-step", str(cut)])
+        first_status, interrupted = read_endpoint(first, cut)
         del interrupted
         if first_status["state"] != "stop-at-step" or first_status["resumed_from_step"] is not None:
             raise ValueError("segmentation did not stop at the frozen boundary")
         train.main([*common, "--resume", str(first / "ckpt.pt"), "--out-dir", str(resumed)])
-        a_status, a = read_endpoint(whole, REHEARSAL_UPDATES)
-        b_status, b = read_endpoint(resumed, REHEARSAL_UPDATES)
+        a_status, a = read_endpoint(whole, updates)
+        b_status, b = read_endpoint(resumed, updates)
         if (a_status["state"] != "completed" or b_status["state"] != "completed"
-                or a_status["resumed_from_step"] is not None or b_status["resumed_from_step"] != CUT):
+                or a_status["resumed_from_step"] is not None or b_status["resumed_from_step"] != cut):
             raise ValueError("rehearsal did not reach both expected endpoints")
         fields = ("model_state", "optimizer_state", "scaler_state", "rng_state",
                   "batch_rng_state", "cuda_rng_state", "best_val_loss")
@@ -120,22 +122,22 @@ def run(data_dir, attention="math"):
         if not all(comparisons.values()):
             raise RuntimeError(f"exact resume verification failed: {comparisons}")
         logs = [json.loads(line) for line in (whole / "train_log.jsonl").read_text().splitlines()]
-        updates = [row for row in logs if "train_loss" in row]
-        if ([row["step"] for row in updates] != list(range(1, REHEARSAL_UPDATES + 1))
-                or not all(math.isfinite(row["train_loss"]) and row["tokens_per_second"] > 0 for row in updates)):
+        step_logs = [row for row in logs if "train_loss" in row]
+        if ([row["step"] for row in step_logs] != list(range(1, updates + 1))
+                or not all(math.isfinite(row["train_loss"]) and row["tokens_per_second"] > 0 for row in step_logs)):
             raise ValueError("nonfinite or nonmonotonic rehearsal log")
-        speed = statistics.median(row["tokens_per_second"] for row in updates[2:])
+        speed = statistics.median(row["tokens_per_second"] for row in step_logs[2:])
         return {"schema": "track_b_cuda_rehearsal_v1", **data, "comparisons": comparisons,
                 "attention_backend": attention,
                 "whole_status": a_status, "resume_status": b_status, "interruption_status": first_status,
                 "cuda": torch.version.cuda, "torch": str(torch.__version__), "gpu": torch.cuda.get_device_name(0),
                 "gpu_count": torch.cuda.device_count(),
-                "tokens_per_update": TOKENS_PER_UPDATE, "updates_per_path": REHEARSAL_UPDATES,
-                "rehearsal_processed_targets": REHEARSAL_UPDATES * TOKENS_PER_UPDATE * 2,
+                "tokens_per_update": TOKENS_PER_UPDATE, "updates_per_path": updates,
+                "rehearsal_processed_targets": updates * TOKENS_PER_UPDATE * 2,
                 "median_steady_step_targets_per_second": speed,
                 "projected_compute_hours_without_overhead": TOTAL_UPDATES * TOKENS_PER_UPDATE / speed / 3600,
                 "whole_path_targets_per_second_including_overhead":
-                    REHEARSAL_UPDATES * TOKENS_PER_UPDATE / a_status["elapsed_seconds"],
+                    updates * TOKENS_PER_UPDATE / a_status["elapsed_seconds"],
                 "extra_segment_elapsed_seconds": round(first_status["elapsed_seconds"]
                                                         + b_status["elapsed_seconds"]
                                                         - a_status["elapsed_seconds"], 1),
@@ -148,10 +150,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--data-only", action="store_true")
     parser.add_argument("--attention", choices=("math", "efficient"), default="math")
+    parser.add_argument("--updates", type=int, choices=(8, 32), default=REHEARSAL_UPDATES)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("choose a new report path")
-    result = verify_schedule(args.data_dir) if args.data_only else run(args.data_dir, args.attention)
+    result = verify_schedule(args.data_dir) if args.data_only else run(args.data_dir, args.attention, updates=args.updates)
     with args.out.open("x") as stream:
         json.dump(result, stream, indent=2, sort_keys=True)
         stream.write("\n")
