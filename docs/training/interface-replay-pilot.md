@@ -94,3 +94,17 @@ identical per-example response labels after removing the prompts and padding.
 The replay arm matched all 72 retained supervised slots and verified the
 document and token digests for all 24 replacements. It accounted for 1,881
 prose targets. The dry run performed zero weight updates.
+
+## Update runner
+
+The CUDA runner reproduces the rehearsal's per-arm batch and mask digests,
+then uses the existing GPT loss over all unmasked targets in each batch.
+It rejects missing targets, nonfinite loss or gradients, skipped updates,
+rehearsal mismatches, and incomplete endpoints. All three endpoints are
+published together as evaluation-pending artifacts after their matched
+initial states and recipes are verified.
+
+The private worker can consume a compact replay-token artifact instead of
+the entire training text. The loader checks every document and token digest
+against the frozen plan. The compact artifact reproduced all rehearsed
+batches locally. Modifying one replay token caused the loader to reject it.

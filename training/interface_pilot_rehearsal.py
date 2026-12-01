@@ -25,7 +25,16 @@ ATTEMPTS = 12
 FAMILIES = 12
 
 
-def load_batches(plan_path, pairs_path, tokenizer_path, corpus_path):
+def pack_prose(slots, tokenizer, corpus_path):
+    selected = [slot for slot in slots if slot["replay"]]
+    documents = replay_documents(corpus_path, tokenizer, max(slot["target_tokens"] for slot in selected))
+    return [{**doc, "tokens": doc["tokens"][:REPLAY_PREFIX + slot["target_tokens"]]}
+            for slot, doc in zip(selected, documents, strict=True)]
+
+
+def load_batches(plan_path, pairs_path, tokenizer_path, corpus_path=None, *, packed_prose=None):
+    if (corpus_path is None) == (packed_prose is None):
+        raise ValueError("provide exactly one training corpus or packed replay artifact")
     if file_sha256(plan_path) != PLAN_SHA or file_sha256(pairs_path) != PAIRS_SHA:
         raise ValueError("training pairs or replay plan checksum mismatch")
     plan = json.loads(plan_path.read_text())
@@ -55,10 +64,14 @@ def load_batches(plan_path, pairs_path, tokenizer_path, corpus_path):
     if [{k: v for k, v in slot.items() if k != "prose"} for slot in slots] != schedule(pairs["rows"], tokenizer):
         raise ValueError("frozen slot order differs from the seeded schedule")
     selected = [slot for slot in slots if slot["replay"]]
-    documents = replay_documents(corpus_path, tokenizer, max(slot["target_tokens"] for slot in selected))
+    documents = (pack_prose(slots, tokenizer, corpus_path) if corpus_path is not None
+                 else json.loads(packed_prose.read_text()))
     replay = {}
     for slot, document in zip(selected, documents, strict=True):
-        tokens = document.pop("tokens")[:REPLAY_PREFIX + slot["target_tokens"]]
+        tokens = document.pop("tokens")
+        if (len(tokens) != REPLAY_PREFIX + slot["target_tokens"]
+                or any(type(token) is not int or not 0 <= token < tokenizer.vocab_size for token in tokens)):
+            raise ValueError("invalid replay token data")
         token_sha = hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
         if slot["prose"] != {**document, "prefix_tokens": REPLAY_PREFIX, "token_sha256": token_sha}:
             raise ValueError("replay document or token checksum mismatch")
