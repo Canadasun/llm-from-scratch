@@ -1,0 +1,29 @@
+{
+  "comparisons": {
+    "batch_rng_state": true,
+    "best_val_loss": true,
+    "cuda_rng_state": true,
+    "model_state": true,
+    "optimizer_state": true,
+    "rng_state": true,
+    "scaler_state": true
+  },
+  "completed_steps": 2,
+  "parent_sha256": "ae314ba626fea7715085e0a78e0574dfa8d3c384a39fcb81407fdff8175ec65e",
+  "reference_handoff_sha256": "6b8b1ecbed2747eb3a17f8f97392047ea688422d265c5915f5b81115cd88eafd",
+  "resumed_from_step": 1,
+  "resumed_handoff_sha256": "11101f710ac36d41dba858a6e0d47687c9282936e6c7e456b008d3d2beb344a5",
+  "runtime": {
+    "cuda": "13.0",
+    "devices": 2,
+    "drivers": [
+      "Tesla T4, 580.178.04",
+      "Tesla T4, 580.178.04"
+    ],
+    "gpu": "Tesla T4",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130"
+  },
+  "schema": "track_b_cross_kernel_handoff_v1",
+  "total_targets": 262144
+}

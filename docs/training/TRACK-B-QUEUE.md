@@ -161,3 +161,8 @@ No full pretraining started.
 [Eight-update evidence](track-b-efficient-result.json) ·
 [32-update configuration](track-b-sustained-kaggle.json) ·
 [32-update evidence](track-b-sustained-result.json)
+
+The [cross-kernel handoff and proposed schedule](track-b-session-schedule.md)
+are ready. The two disposable kernels matched the uninterrupted reference
+exactly. The second-period allocation remains unverified, and no full run
+has been submitted.
