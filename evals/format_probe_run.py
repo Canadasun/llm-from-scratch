@@ -66,13 +66,13 @@ def finish_tokens(ids, stops, budget):
             "terminal_token_id": terminal}
 
 
-def generate(checkpoint, expected, output, device, wrapper=ROLE_WRAPPER):
+def generate(checkpoint, expected, output, device, wrapper=ROLE_WRAPPER, *, checkpoint_pin=BASE_SHA):
     import torch
     from evals.loader import load_checkpoint
     from training.sampler_control import deterministic_runtime
     from train import file_sha256
-    if expected != BASE_SHA or file_sha256(checkpoint) != expected:
-        raise ValueError("measurement requires the unchanged accepted base")
+    if expected != checkpoint_pin or file_sha256(checkpoint) != expected:
+        raise ValueError("measurement checkpoint does not match its pin")
     suite = build()
     with deterministic_runtime():
         model, tokenizer, _ = load_checkpoint(checkpoint, device)
@@ -113,14 +113,14 @@ def generate(checkpoint, expected, output, device, wrapper=ROLE_WRAPPER):
             raise ValueError("accepted checkpoint changed")
 
 
-def validate(saved, tokenizer_state):
+def validate(saved, tokenizer_state, *, checkpoint_pin=BASE_SHA):
     from tokenization import from_dict
     if tokenizer_digest(tokenizer_state) != TOKENIZER_SHA:
         raise ValueError("tokenizer mismatch")
     tokenizer = from_dict(tokenizer_state)
     suite = build()
     meta = saved["meta"]
-    if saved["schema"] != "format_probe_responses_v1" or meta["checkpoint_sha256"] != BASE_SHA:
+    if saved["schema"] != "format_probe_responses_v1" or meta["checkpoint_sha256"] != checkpoint_pin:
         raise ValueError("wrong schema or checkpoint")
     wrapper = meta["wrapper"]
     if wrapper not in WRAPPERS:
@@ -157,8 +157,8 @@ def validate(saved, tokenizer_state):
     return suite
 
 
-def score(saved, tokenizer_state):
-    validate(saved, tokenizer_state)  # Check all rows before any execution.
+def score(saved, tokenizer_state, *, checkpoint_pin=BASE_SHA):
+    validate(saved, tokenizer_state, checkpoint_pin=checkpoint_pin)  # Check all rows before any execution.
     preflight = sandbox_preflight()
     if not preflight["available"]:
         raise RuntimeError("sandbox unavailable; no host fallback")

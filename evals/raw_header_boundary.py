@@ -8,7 +8,7 @@ import tokenize
 
 from evals.code_executor import sandbox_preflight
 from evals.format_probe import check_shape, score_response
-from evals.format_probe_run import RAW_WRAPPER, digest, probe_rows, validate
+from evals.format_probe_run import BASE_SHA, RAW_WRAPPER, digest, probe_rows, validate
 
 
 def first_body(header, response):
@@ -33,8 +33,8 @@ def first_body(header, response):
     return None
 
 
-def measure(saved, tokenizer, *, functional=False):
-    validate(saved, tokenizer)
+def measure(saved, tokenizer, *, functional=False, checkpoint_pin=BASE_SHA):
+    validate(saved, tokenizer, checkpoint_pin=checkpoint_pin)
     if saved["meta"]["wrapper"] != RAW_WRAPPER:
         raise ValueError("boundary check requires the frozen raw-header protocol")
     sandbox = sandbox_preflight() if functional else None

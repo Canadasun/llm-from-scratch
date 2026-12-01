@@ -11,7 +11,7 @@ def test_first_explicit_dedent_preserves_nested_and_multiline_content():
 
 
 def test_functional_mode_fails_closed_without_linux(monkeypatch):
-    monkeypatch.setattr(boundary, "validate", lambda *args: None)
+    monkeypatch.setattr(boundary, "validate", lambda *args, **kwargs: None)
     monkeypatch.setattr(boundary, "sandbox_preflight", lambda: {"available": False})
     monkeypatch.setattr(boundary, "score_response", lambda *args: pytest.fail("unexpected execution"))
     with pytest.raises(RuntimeError, match="Linux sandbox unavailable"):

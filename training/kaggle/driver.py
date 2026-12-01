@@ -120,7 +120,8 @@ def cmd_push(args):
         meta = {"id": f"{user}/{args.name}", "title": args.name, "code_file": "session.py",
                 "language": "python", "kernel_type": "script", "is_private": True,
                 "enable_gpu": True, "enable_tpu": False, "enable_internet": False,
-                "dataset_sources": sources, "competition_sources": [], "kernel_sources": [],
+                "dataset_sources": sources, "competition_sources": [],
+                "kernel_sources": [ref for ref, _ in config.get("kernel_inputs", {}).values()],
                 "model_sources": []}
         (stage / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
         out = kaggle("kernels", "push", "-p", str(stage), "--accelerator", args.accelerator)

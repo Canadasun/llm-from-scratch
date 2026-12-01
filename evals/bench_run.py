@@ -81,7 +81,7 @@ def program_for(task, suite, completion, chat):
     return mbpp_program(completion)
 
 
-def generate(model, tokenizer, text, special, max_new_tokens, device):
+def generate(model, tokenizer, text, special, max_new_tokens, device, seed=None):
     import torch
     from special_tokens import ENDOFTEXT, USER
     ids = tokenizer.encode(text, allowed_special="all") if special else tokenizer.encode(text)
@@ -90,6 +90,8 @@ def generate(model, tokenizer, text, special, max_new_tokens, device):
     ids = ids[-(block - max_new_tokens):]
     stop = [i for i in (tokenizer.special_id(ENDOFTEXT), tokenizer.special_id(USER)) if i is not None]
     idx = torch.tensor([ids], dtype=torch.long, device=device)
+    if seed is not None:
+        torch.manual_seed(seed)
     with torch.no_grad():
         out = model.generate(idx, max_new_tokens, temperature=1.0, top_k=1, stop_ids=stop or None)
     return tokenizer.decode(out[0, len(ids):].tolist(), skip_special=True)
@@ -147,7 +149,7 @@ def behaviour(model, tokenizer, device):
 
 
 def generate_all(ckpt, bench_dir, suites=SUITES, limit=None, chat=False, max_new_tokens=384, device="auto",
-                 progress=print):
+                 progress=print, seed=None):
     from evals.evidence import file_sha256
     from evals.loader import load_checkpoint, pick_device
     frozen = verify(bench_dir, FROZEN)
@@ -163,7 +165,7 @@ def generate_all(ckpt, bench_dir, suites=SUITES, limit=None, chat=False, max_new
             if key in programs:
                 continue
             text, special = model_input(task, base, chat)
-            completion = generate(model, tokenizer, text, special, max_new_tokens, device)
+            completion = generate(model, tokenizer, text, special, max_new_tokens, device, seed=seed)
             programs[key] = {"completion": completion, "program": program_for(task, base, completion, chat)}
             if len(programs) % 25 == 0:
                 progress(f"  generated {len(programs)} programs ({time.time() - started:.0f}s)")
@@ -174,7 +176,7 @@ def generate_all(ckpt, bench_dir, suites=SUITES, limit=None, chat=False, max_new
                      "suite_sha256": {s: frozen["suites"][s]["sha256"] for s in suites},
                      "suites": list(suites), "limit": limit,
                      "decoding": {"greedy": True, "max_new_tokens": max_new_tokens, "chat": chat,
-                                  "stops": list(STOPS)},
+                                  "stops": list(STOPS), **({"seed_per_task": seed} if seed is not None else {})},
                      "device": str(device), "generated_at": datetime.now(timezone.utc).isoformat(),
                      "n_layer": cfg["n_layer"], "block_size": cfg["block_size"],
                      "tokenizer": tokenizer.kind, "vocab_size": tokenizer.vocab_size}}
