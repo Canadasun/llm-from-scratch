@@ -141,3 +141,22 @@ def test_corpus_audit_reports_shared_groups_without_hiding_them(tmp_path):
     manifest["files"]["val.jsonl"]["sha256"] = hashlib.sha256(raw).hexdigest()
     (tmp_path / "corpus-manifest.json").write_text(json.dumps(manifest))
     assert corpus_profile(tmp_path, tokenizer, 16, samples=2)["train_validation_group_overlap"] == 1
+
+
+def test_complete_function_prefix_uses_ast_byte_offsets():
+    import ast
+
+    from training.base_audit import function_prefix_counts
+
+    first = 'def first(): return "é"'
+    second = 'async def second(): return "🙂"'
+    third = "def third(): return 3"
+    text = f"{first}\n{second}\n{third}\n"
+    nodes = list(ast.walk(ast.parse(text)))
+    partial = len(f'{first}\nasync def second(): return "'.encode()) + 1
+    assert function_prefix_counts(text, nodes, partial) == {
+        "complete": 1, "truncated": 1, "outside": 1,
+    }
+    assert function_prefix_counts(text, nodes, len(text.encode())) == {
+        "complete": 3, "truncated": 0, "outside": 0,
+    }

@@ -1,0 +1,24 @@
+{
+  "purpose": "Frozen 12-family versus 24-family Python breadth pilot; no promotion",
+  "code_slug": "llmfs-code-breadth-20261201",
+  "code_commit": "e7c12309f679c526a46396c603b07f89dc014562",
+  "code_tar_sha256": "ac7732302e02598a48028eef32bdbb7b4edf3b50f4611371524730b8d0e5df84",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "steps": [
+    {
+      "name": "two-arm-breadth-training",
+      "args": [
+        "-m", "training.breadth_pilot_train", "train",
+        "--base", "{state}/ckpt.pt",
+        "--plan", "{src}/docs/training/breadth-pilot-plan.json",
+        "--control", "{src}/docs/training/interface-training-pairs.json",
+        "--new", "{src}/docs/training/breadth-training-families.json",
+        "--tokenizer", "{src}/evals/results/format_probe/tokenizer.json",
+        "--rehearsal", "{src}/docs/training/breadth-pilot-rehearsal.json",
+        "--out", "{work}/breadth-endpoints"
+      ],
+      "timeout": 2700
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "arms": {
+    "mixed": {
+      "attempts": 12,
+      "initial_rng_sha256": "6587aa0a28e40727e64f3e520f5fafbd640a6b7fe3bc1d09c2b589c427335aea",
+      "initial_tensors_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "inputs_sha256": "3e665037f08b986b360e6d1e4e343d8d26d3bdaf1b6de19500af5c3b5dc099e4",
+      "masked_targets_sha256": "3df811466e8b86a0f5d337dd3195f316d0c48fdacc8ebcb1f5a36b46756559ea",
+      "targets": 6920,
+      "targets_by_attempt": [
+        569,
+        621,
+        540,
+        618,
+        577,
+        535,
+        644,
+        464,
+        622,
+        555,
+        630,
+        545
+      ]
+    },
+    "mixed_replay": {
+      "attempts": 12,
+      "initial_rng_sha256": "6587aa0a28e40727e64f3e520f5fafbd640a6b7fe3bc1d09c2b589c427335aea",
+      "initial_tensors_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "inputs_sha256": "1d182342440481d2adeb74263ec2044c996d85b733788433e3eeebe436c9e5d1",
+      "masked_targets_sha256": "fbac8e2acf6cbbfb7cc3fbc9986de912aeeb813a43d3b146336fd876e76956d7",
+      "targets": 6920,
+      "targets_by_attempt": [
+        569,
+        621,
+        540,
+        618,
+        577,
+        535,
+        644,
+        464,
+        622,
+        555,
+        630,
+        545
+      ]
+    },
+    "solve": {
+      "attempts": 12,
+      "initial_rng_sha256": "6587aa0a28e40727e64f3e520f5fafbd640a6b7fe3bc1d09c2b589c427335aea",
+      "initial_tensors_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "inputs_sha256": "9f2cfb53fba08163b53132ab6515a41a83137eba23cc02d12f9e13b6ccda0490",
+      "masked_targets_sha256": "3fea0000355783fa6887b02aec2123028b38f1faf19b79cd3d4460467f5d1226",
+      "targets": 6920,
+      "targets_by_attempt": [
+        569,
+        621,
+        540,
+        618,
+        577,
+        535,
+        644,
+        464,
+        622,
+        555,
+        630,
+        545
+      ]
+    }
+  },
+  "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "optimizer_updates": 0,
+  "plan_sha256": "fb02ec41f0e0f5bbd19f62182858f6f9aed6c3a52142a086a2699f811306fefa",
+  "prose_targets_in_replay_arm": 1881,
+  "schema": "interface_replay_rehearsal_v1",
+  "torch": "2.2.2"
+}

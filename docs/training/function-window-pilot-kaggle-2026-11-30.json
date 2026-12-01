@@ -1,0 +1,22 @@
+{
+  "purpose": "Frozen complete-function paired pilot with no promotion",
+  "code_slug": "llmfs-code-function-pilot-20261130",
+  "code_commit": "83f97ddaa59920bc7cabc0b14e419ec605076b8a",
+  "code_tar_sha256": "ab1e1f354a39e21bf4a0833bf71362625d26a15eb530e9837bbf3dc26e9e55e3",
+  "data_slug": "llmfs-corpus-v3",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "steps": [
+    {
+      "name": "paired-training",
+      "args": [
+        "-m", "training.function_window_pilot", "train",
+        "--data-dir", "{data}",
+        "--plan", "{src}/docs/training/function-window-pairs-2026-11-30.json",
+        "--base", "{state}/ckpt.pt",
+        "--out", "{work}/paired-endpoints"
+      ],
+      "timeout": 7500
+    }
+  ]
+}

@@ -94,3 +94,14 @@ def test_overfits_tiny_batch():
         loss.backward()
         opt.step()
     assert loss.item() < first  # loss went down
+
+
+def test_last_only_matches_full_forward_and_preserves_training_logits():
+    model = GPT(tiny_cfg()).eval()
+    idx = torch.randint(0, model.cfg.vocab_size, (2, 8))
+    full, _ = model(idx)
+    last, _ = model(idx, last_only=True)
+    torch.testing.assert_close(last, full[:, -1:])
+    training_logits, loss = model(idx, idx, last_only=True)
+    torch.testing.assert_close(training_logits, full)
+    assert loss is not None

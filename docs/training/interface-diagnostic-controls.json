@@ -1,0 +1,119 @@
+{
+  "results": {
+    "interface-hysteresis-transitions": {
+      "reference": {
+        "cases_passed": 4,
+        "cases_total": 4,
+        "format": true,
+        "functional": true,
+        "reason": "accepted_shape",
+        "status": "passed",
+        "syntax": true
+      },
+      "wrong_algorithm": {
+        "cases_passed": 1,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "wrong_interface": {
+        "format": false,
+        "functional": false,
+        "reason": "signature",
+        "status": "format_rejected",
+        "syntax": true
+      }
+    },
+    "interface-initial-plateau-width": {
+      "reference": {
+        "cases_passed": 4,
+        "cases_total": 4,
+        "format": true,
+        "functional": true,
+        "reason": "accepted_shape",
+        "status": "passed",
+        "syntax": true
+      },
+      "wrong_algorithm": {
+        "cases_passed": 1,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "wrong_interface": {
+        "format": false,
+        "functional": false,
+        "reason": "signature",
+        "status": "format_rejected",
+        "syntax": true
+      }
+    },
+    "interface-longest-anchored-word": {
+      "reference": {
+        "cases_passed": 4,
+        "cases_total": 4,
+        "format": true,
+        "functional": true,
+        "reason": "accepted_shape",
+        "status": "passed",
+        "syntax": true
+      },
+      "wrong_algorithm": {
+        "cases_passed": 0,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "wrong_interface": {
+        "format": false,
+        "functional": false,
+        "reason": "signature",
+        "status": "format_rejected",
+        "syntax": true
+      }
+    },
+    "interface-wrapped-exclusive-width": {
+      "reference": {
+        "cases_passed": 4,
+        "cases_total": 4,
+        "format": true,
+        "functional": true,
+        "reason": "accepted_shape",
+        "status": "passed",
+        "syntax": true
+      },
+      "wrong_algorithm": {
+        "cases_passed": 0,
+        "cases_total": 4,
+        "format": true,
+        "functional": false,
+        "reason": "accepted_shape",
+        "status": "failed",
+        "syntax": true
+      },
+      "wrong_interface": {
+        "format": false,
+        "functional": false,
+        "reason": "signature",
+        "status": "format_rejected",
+        "syntax": true
+      }
+    }
+  },
+  "sandbox": {
+    "available": true,
+    "detail": "sandbox executed the canary function correctly",
+    "status": "passed"
+  },
+  "schema": "python_interface_controls_v1",
+  "source_sha256": "a2140b5ecc9075a2d17c889b81e03e1559059d8d69660044516c48cececba5f6"
+}

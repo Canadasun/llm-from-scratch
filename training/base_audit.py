@@ -65,6 +65,26 @@ def shard_profile(root, manifest, tokenizer, block_size):
     return output
 
 
+def function_prefix_counts(text, nodes, prefix_bytes):
+    """Classify full AST function spans against a document-prefix byte limit."""
+    line_starts = [0]
+    for line in text.encode("utf-8").splitlines(keepends=True):
+        line_starts.append(line_starts[-1] + len(line))
+    counts = Counter(complete=0, truncated=0, outside=0)
+    for node in nodes:
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        start = line_starts[node.lineno - 1] + node.col_offset
+        end = line_starts[node.end_lineno - 1] + node.end_col_offset
+        if end <= prefix_bytes:
+            counts["complete"] += 1
+        elif start >= prefix_bytes:
+            counts["outside"] += 1
+        else:
+            counts["truncated"] += 1
+    return counts
+
+
 def corpus_profile(root, tokenizer, block_size, samples=512, seed=1729):
     root = Path(root)
     manifest = json.loads((root / "corpus-manifest.json").read_text())
@@ -101,6 +121,7 @@ def corpus_profile(root, tokenizer, block_size, samples=512, seed=1729):
             raise ValueError(f"{filename} does not match its corpus manifest")
         group_sets[split] = set(groups)
         syntax, features, imports = Counter(), Counter(), Counter()
+        function_spans = Counter(complete=0, truncated=0, outside=0)
         for text in reservoir:
             try:
                 tree = ast.parse(text)
@@ -108,9 +129,15 @@ def corpus_profile(root, tokenizer, block_size, samples=512, seed=1729):
                 syntax[type(error).__name__] += 1
                 continue
             syntax["parsed"] += 1
-            prefix = tokenizer.decode(tokenizer.encode(text)[:block_size + 1])
+            prefix_ids = tokenizer.encode(text)[:block_size + 1]
+            prefix = tokenizer.decode(prefix_ids)
+            if tokenizer.kind in ("bpe", "bpe_code"):
+                prefix_bytes = sum(len(tokenizer.vocab[token]) for token in prefix_ids)
+            else:
+                prefix_bytes = len(prefix.encode("utf-8"))
             prefix_line = prefix.count("\n") + 1
             nodes = list(ast.walk(tree))
+            function_spans.update(function_prefix_counts(text, nodes, prefix_bytes))
             for name, types in (("functions", (ast.FunctionDef, ast.AsyncFunctionDef)),
                                 ("returns_and_raises", (ast.Return, ast.Raise))):
                 selected = [node for node in nodes if isinstance(node, types)]
@@ -131,12 +158,14 @@ def corpus_profile(root, tokenizer, block_size, samples=512, seed=1729):
                          "top10_groups_row_fraction": sum(sorted(groups.values(), reverse=True)[:10]) / rows,
                          "code_sample": {"seed": seed, "eligible_files": eligible, "sample_files": len(reservoir),
                                          "python_version": sys.version.split()[0], "syntax": dict(syntax),
-                                         "ast_features": dict(features), "imported_modules_file_counts": dict(imports)}}
+                                         "ast_features": dict(features), "function_spans_in_own_prefix": dict(function_spans),
+                                         "imported_modules_file_counts": dict(imports)}}
     return {"splits": output, "train_validation_group_overlap": len(group_sets["train"] & group_sets["val"]),
             "private_holdout_read": False, "test_split_read": False,
             "limitations": ["Downloaded code is parsed as data, never executed.",
                             "Stack groups are repositories; CPython groups are top-level modules and prose groups are chunk batches.",
                             "Static imports and parseable syntax do not establish functional or security quality.",
+                            "Function spans omit decorators and measure the own-document prefix before shard clipping. They do not count spillover from preceding documents.",
                             "AST feature estimates are from a file-uniform code sample, not token-weighted."]}
 
 

@@ -97,6 +97,8 @@ def main():
             summary["state_ckpt_sha256"] = digest
     for name, (slug, marker) in CONFIG.get("extra_inputs", {}).items():
         paths[name] = find_dir(marker, slug)
+    for name, (ref, marker) in CONFIG.get("kernel_inputs", {}).items():
+        paths[name] = find_dir(marker, ref.rsplit("/", 1)[-1])
     summary["paths"] = paths
     failed = False
     for step in CONFIG["steps"]:

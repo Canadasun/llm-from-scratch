@@ -1,0 +1,26 @@
+{
+  "purpose": "Read-only evaluation generation for the three frozen paired-pilot comparators",
+  "code_slug": "llmfs-code-function-score-20261130",
+  "code_commit": "b7fb8e457ad874db1bad4a4076ab90d57caed532",
+  "code_tar_sha256": "a9517ed6cb49530daecd7bb3c941a8dd68c41f9f5dee2dcc31f750c9eefe5f1e",
+  "data_slug": "llmfs-corpus-v3",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "extra_inputs": {"bench": ["llmfs-bench-frozen-20261114", "bench-manifest.json"]},
+  "kernel_inputs": {"endpoints": ["idowuaye/llmfs-function-pilot-20261130", "training.json"]},
+  "steps": [
+    {
+      "name": "paired-endpoint-evaluation",
+      "args": [
+        "-m", "evals.function_window_pilot", "generate",
+        "--endpoints", "{endpoints}",
+        "--base", "{state}/ckpt.pt",
+        "--bench-dir", "{bench}",
+        "--data-dir", "{data}",
+        "--validation", "{src}/docs/training/sampler-control-validation-2026-11-14.json",
+        "--out", "{work}/generated"
+      ],
+      "timeout": 4500
+    }
+  ]
+}

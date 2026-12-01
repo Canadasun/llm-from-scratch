@@ -1,0 +1,14 @@
+{
+  "purpose": "Track B fresh-start full-shape CUDA resume and throughput rehearsal; discard disposable weights",
+  "code_slug": "llmfs-code-track-b-rehearsal-20261201",
+  "code_commit": "a1dc3e8b55f935f00c21d46cf906eb228cc57b23",
+  "code_tar_sha256": "baf458d4b99fe1eee7f04315b5e1abedcb375a0f15691cf29bb8cca3cb6d8bdc",
+  "data_slug": "llmfs-corpus-v3",
+  "steps": [
+    {
+      "name": "fresh-start-exact-resume",
+      "args": ["-m", "training.track_b_rehearsal", "--data-dir", "{data}", "--out", "{work}/track-b-rehearsal.json"],
+      "timeout": 1200
+    }
+  ]
+}

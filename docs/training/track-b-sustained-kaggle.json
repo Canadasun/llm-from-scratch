@@ -1,0 +1,17 @@
+{
+  "purpose": "Measure deterministic efficient attention throughput and exact resume on a longer disposable run",
+  "code_slug": "llmfs-code-track-b-sustained-20261201",
+  "code_commit": "ac192a3b65f212c6b87c73f9d36487c69e79fccd",
+  "code_tar_sha256": "975aaf3af54839bbc2e76291bee544bd20ce1f13cc3ee763932d818fe368c526",
+  "data_slug": "llmfs-corpus-v3",
+  "steps": [
+    {
+      "name": "sustained-exact-resume",
+      "args": [
+        "-m", "training.track_b_rehearsal", "--attention", "efficient", "--updates", "32",
+        "--data-dir", "{data}", "--out", "{work}/track-b-sustained.json"
+      ],
+      "timeout": 1200
+    }
+  ]
+}

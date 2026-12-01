@@ -1,0 +1,9 @@
+{
+  "purpose": "Disposable CUDA runtime canary with no base checkpoint or corpus",
+  "code_slug": "llmfs-code-function-pilot-20261130",
+  "code_commit": "83f97ddaa59920bc7cabc0b14e419ec605076b8a",
+  "code_tar_sha256": "ab1e1f354a39e21bf4a0833bf71362625d26a15eb530e9837bbf3dc26e9e55e3",
+  "steps": [
+    {"name": "cuda-preflight", "args": ["-m", "training.function_window_pilot", "preflight"], "timeout": 180}
+  ]
+}

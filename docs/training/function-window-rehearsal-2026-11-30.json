@@ -1,0 +1,27 @@
+{
+  "accumulation": 4,
+  "arms": {
+    "control": {
+      "initial_tensor_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "microbatches": 256,
+      "pair_order_sha256": "6d357ff5cc9e15b82182b574bf9b6ea0d4587154fd0d990f706f9127a7d22218",
+      "target_tokens": 2097152,
+      "targets_sha256": "4429a56b00272091256d933fdf3e7309aa065fd3c396853313eb44d3fbaf62d4"
+    },
+    "treatment": {
+      "initial_tensor_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "microbatches": 256,
+      "pair_order_sha256": "6d357ff5cc9e15b82182b574bf9b6ea0d4587154fd0d990f706f9127a7d22218",
+      "target_tokens": 2097152,
+      "targets_sha256": "3df3d1310839c2cba8dd0b305c417ad9022951ff627a224a92db1f843f7b84c4"
+    }
+  },
+  "batch_size": 8,
+  "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "epochs": 4,
+  "optimizer_updates": 0,
+  "plan_sha256": "374d3d5ffb492272bcb6dae831aa7fc72fe208f7fe35c5ef197a7d943122d6b5",
+  "planned_attempts_per_arm": 64,
+  "schema": "function_window_rehearsal_v1",
+  "torch": "2.2.2"
+}

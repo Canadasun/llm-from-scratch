@@ -1,0 +1,53 @@
+{
+  "arms": {
+    "broad": {
+      "initial_rng_sha256": "6587aa0a28e40727e64f3e520f5fafbd640a6b7fe3bc1d09c2b589c427335aea",
+      "initial_tensors_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "inputs_sha256": "bef3ff2a5301559cc0dc0fd6f5d7c9337f063fa86c3d51355d7983f40e626bff",
+      "planned_updates": 12,
+      "targets": 6920,
+      "targets_by_update": [
+        525,
+        723,
+        619,
+        584,
+        584,
+        591,
+        558,
+        558,
+        464,
+        524,
+        600,
+        590
+      ],
+      "targets_sha256": "9cd5a5913418e61ec2948e41fdfbc61bd20dba2d93993237eeef49ac06dccfc2"
+    },
+    "narrow": {
+      "initial_rng_sha256": "6587aa0a28e40727e64f3e520f5fafbd640a6b7fe3bc1d09c2b589c427335aea",
+      "initial_tensors_sha256": "0e9e84f72940bbe26a8333ea739461e187a5d53487aefef9c3ba4da39326ad78",
+      "inputs_sha256": "5005a1d2ae0c7808a6963dcd65676016fdc5199881b982b0f4f4280715b66516",
+      "planned_updates": 12,
+      "targets": 6920,
+      "targets_by_update": [
+        632,
+        452,
+        638,
+        551,
+        532,
+        576,
+        568,
+        514,
+        564,
+        743,
+        475,
+        675
+      ],
+      "targets_sha256": "a2227489cce1aeb382b63d271ab629de879f72bb2de06ff3e8f820f606a17201"
+    }
+  },
+  "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "optimizer_updates": 0,
+  "plan_sha256": "81ec74c9657911b1838fbf3fcaf646be3447992587cfddf98492db9c790d7d22",
+  "schema": "python_breadth_rehearsal_v1",
+  "torch": "2.2.2"
+}

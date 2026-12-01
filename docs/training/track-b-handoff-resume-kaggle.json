@@ -1,0 +1,63 @@
+{
+  "purpose": "Verify a disposable cross-kernel resume against an uninterrupted reference",
+  "code_slug": "llmfs-code-track-b-handoff-20261201",
+  "code_commit": "28cc176ea4f5863d539f39b63582020682378485",
+  "code_tar_sha256": "fbc3d8505d1347514b77124944cbbd318e72c1649599faa6ec8b057767749ec9",
+  "data_slug": "llmfs-corpus-v3",
+  "steps": [
+    {
+      "name": "resume-on-second-kernel",
+      "args": [
+        "-m",
+        "training.track_b_session",
+        "--data-dir",
+        "{data}",
+        "--stop-step",
+        "2",
+        "--deadline-seconds",
+        "180",
+        "--out",
+        "{work}/handoff",
+        "--resume-dir",
+        "{parent}",
+        "--expect-parent-sha256",
+        "ae314ba626fea7715085e0a78e0574dfa8d3c384a39fcb81407fdff8175ec65e"
+      ],
+      "timeout": 300
+    },
+    {
+      "name": "uninterrupted-reference",
+      "args": [
+        "-m",
+        "training.track_b_session",
+        "--data-dir",
+        "{data}",
+        "--stop-step",
+        "2",
+        "--deadline-seconds",
+        "180",
+        "--out",
+        "{src}/track-b-reference"
+      ],
+      "timeout": 300
+    },
+    {
+      "name": "verify-cross-kernel-state",
+      "args": [
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom training.track_b_session import read_handoff\nfrom training.track_b_rehearsal import read_endpoint,same\nfrom evals.evidence import file_sha256\nroot, reference = map(Path, sys.argv[1:3])\nparent_sha = sys.argv[3]\na_sha, b_sha = (file_sha256(p / 'handoff.json') for p in (root, reference))\na, b = read_handoff(root,a_sha), read_handoff(reference,b_sha)\nif a['start_step'] != 1 or b['start_step'] != 0 or a['end_step'] != 2 or b['end_step'] != 2 or a['parent_handoff_sha256'] != parent_sha or a['runtime'] != b['runtime']:\n    raise RuntimeError('handoff chain or runtime mismatch')\n_, left = read_endpoint(root, 2)\n_, right = read_endpoint(reference, 2)\nfields = ('model_state','optimizer_state','scaler_state','rng_state','batch_rng_state','cuda_rng_state','best_val_loss')\nchecks = {name:same(left[name],right[name]) for name in fields}\nif not all(checks.values()):\n    raise RuntimeError(checks)\nreport = {'schema':'track_b_cross_kernel_handoff_v1','parent_sha256':parent_sha,'resumed_handoff_sha256':a_sha,'reference_handoff_sha256':b_sha,'runtime':a['runtime'],'comparisons':checks,'resumed_from_step':1,'completed_steps':2,'total_targets':a['total_target_tokens']}\nPath(sys.argv[4]).write_text(json.dumps(report,indent=2,sort_keys=True)+'\\n')\nprint(json.dumps(report,sort_keys=True))\n",
+        "{work}/handoff",
+        "{src}/track-b-reference",
+        "ae314ba626fea7715085e0a78e0574dfa8d3c384a39fcb81407fdff8175ec65e",
+        "{work}/cross-kernel-verification.json"
+      ],
+      "timeout": 180
+    }
+  ],
+  "kernel_inputs": {
+    "parent": [
+      "idowuaye/llmfs-track-b-handoff-one-20261201",
+      "handoff.json"
+    ]
+  }
+}

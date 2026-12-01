@@ -1,0 +1,24 @@
+{
+  "purpose": "Matched accepted-base and breadth endpoint inference on frozen gates",
+  "code_slug": "llmfs-code-breadth-score-20261201",
+  "code_commit": "6a6a2da4c06138dd87fac678fb3d0f77069c8dcb",
+  "code_tar_sha256": "16647560ebe8b66e6476b9dcd5d1e7055969ef773767203c7ae08aa0ccd17491",
+  "data_slug": "llmfs-corpus-v3",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "extra_inputs": {"bench": ["llmfs-bench-frozen-20261114", "bench-manifest.json"]},
+  "kernel_inputs": {"endpoints": ["idowuaye/llmfs-breadth-pilot-20261201", "training.json"]},
+  "steps": [
+    {
+      "name": "breadth-evaluation",
+      "args": [
+        "-m", "evals.interface_replay_pilot", "generate", "--experiment", "breadth",
+        "--endpoints", "{endpoints}", "--base", "{state}/ckpt.pt",
+        "--bench-dir", "{bench}", "--data-dir", "{data}",
+        "--validation", "{src}/docs/training/sampler-control-validation-2026-11-14.json",
+        "--out", "{work}/generated"
+      ],
+      "timeout": 4800
+    }
+  ]
+}

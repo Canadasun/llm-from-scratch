@@ -1,0 +1,216 @@
+{
+  "evidence": {
+    "append-only-config-lists": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "response_sha256": "0eda6bd52e2817e93b47e4e0fec760cf05f318bcb9f7ace8a67a0128b5bd6cb0"
+    },
+    "bounded-list-batches": {
+      "mutant_cases_passed": 4,
+      "reference_cases": 5,
+      "response_sha256": "b9ed80c6c06091a73ff55f017ea80f759402765cc7b09fd3ffc253bb7d03519e"
+    },
+    "canonical-query-pair-order": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 4,
+      "response_sha256": "d7f1e9c4b5c93fd225c95e866b6af9c23dcc1110fcb843814c03b88986746c1b"
+    },
+    "dependency-exact-pin-parser": {
+      "mutant_cases_passed": 3,
+      "reference_cases": 6,
+      "response_sha256": "50574c314f896247d780085db2e4afa3bdc669e94e5e58df8f1eff09b2c80307"
+    },
+    "dependency-ready-frontier": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 5,
+      "response_sha256": "659afd61244af444ad22f653e0d9846a555d8cc8bc71c53a0d04c02158dab4b8"
+    },
+    "json-pointer-token-decoding": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 6,
+      "response_sha256": "88f8afb68570d5aa828d911ac03e42cf293c1141b5bfe6185f6eeda01e32fdad"
+    },
+    "nested-dictionary-path": {
+      "mutant_cases_passed": 1,
+      "reference_cases": 5,
+      "response_sha256": "3b2ed0b6913e4e06530201ccd05e2281c8cbd8b78a5e7095b1da63f6022dea8c"
+    },
+    "required-string-setting": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 5,
+      "response_sha256": "787c5ac42cadc9f7a1df2f16a9fba58434d2678a748095640a7518695a3910ce"
+    },
+    "severity-prefix-parser": {
+      "mutant_cases_passed": 3,
+      "reference_cases": 5,
+      "response_sha256": "8867ba68cd7bdbd1a365034c188b415332c34a6a82d5b87e2751bd278b34ddaa"
+    },
+    "strict-hex-byte-decoder": {
+      "mutant_cases_passed": 3,
+      "reference_cases": 5,
+      "response_sha256": "7333cf9915e95752e676a6f8bf378356d32d73abd3fa985a879992dd1a1bd51d"
+    },
+    "utc-log-timestamp": {
+      "mutant_cases_passed": 4,
+      "reference_cases": 5,
+      "response_sha256": "9618511e4a42cae871b15468ee37b776ad8033b1c75d669cd3a7515e3054ff7d"
+    },
+    "utf8-prefix-byte-limit": {
+      "mutant_cases_passed": 0,
+      "reference_cases": 5,
+      "response_sha256": "1c746b960fc619e6b921a7183ec986b897f57c25624217acee5fe490b864f0fe"
+    }
+  },
+  "heldout_families_excluded": [
+    "aligned-request-budget",
+    "alternating-sequence-merge",
+    "exact-required-scope-subset",
+    "first-strict-threshold-position",
+    "interface-hysteresis-transitions",
+    "interface-initial-plateau-width",
+    "interface-longest-anchored-word",
+    "interface-wrapped-exclusive-width",
+    "literal-pair-reversal",
+    "nondecreasing-order-check"
+  ],
+  "rows": [
+    {
+      "family": "append-only-config-lists",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def merge_list_settings_result(parts):\n    result = {}\n    for part in parts:\n        for key, values in part.items():\n            result[key] = result.get(key, []) + list(values)\n    return result\n",
+      "solve": "Implement merge_list_settings_result(parts). parts is a list of dictionaries mapping strings to lists. Return a dictionary concatenating lists per key in part order, retaining duplicates. Missing keys start empty. Do not mutate any input list or dictionary.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to merge_list_settings_result. Preserve its body. Return only the complete Python function.\n\ndef merge_list_settings(parts):\n    result = {}\n    for part in parts:\n        for key, values in part.items():\n            result[key] = result.get(key, []) + list(values)\n    return result\n"
+    },
+    {
+      "family": "bounded-list-batches",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def make_batches_result(items, size):\n    if type(size) is not int or size <= 0:\n        raise ValueError(\"size\")\n    return [items[start:start + size] for start in range(0, len(items), size)]\n",
+      "solve": "Implement make_batches_result(items, size). items is a list; size must have type exactly int and be positive, else raise ValueError. Return consecutive sublists of at most size items, including the final short batch. An empty input gives an empty list. Do not mutate items.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to make_batches_result. Preserve its body. Return only the complete Python function.\n\ndef make_batches(items, size):\n    if type(size) is not int or size <= 0:\n        raise ValueError(\"size\")\n    return [items[start:start + size] for start in range(0, len(items), size)]\n"
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def canonical_pairs_result(pairs):\n    return [[key, value] for key, value in sorted(pairs, key=lambda pair: (pair[0], pair[1]))]\n",
+      "solve": "Implement canonical_pairs_result(pairs). Return a new list of string [key, value] pairs sorted first by key then value, retaining duplicate pairs and case. Do not combine values or mutate the input.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to canonical_pairs_result. Preserve its body. Return only the complete Python function.\n\ndef canonical_pairs(pairs):\n    return [[key, value] for key, value in sorted(pairs, key=lambda pair: (pair[0], pair[1]))]\n"
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def parse_exact_pin_result(line):\n    import re\n    match = re.fullmatch(r\"([A-Za-z0-9_-]+)==([0-9]+\\.[0-9]+\\.[0-9]+)\", line.strip())\n    return [match.group(1).lower(), match.group(2)] if match else None\n",
+      "solve": "Implement parse_exact_pin_result(line). Strip surrounding whitespace. Accept only a package name of ASCII letters, digits, '-' or '_' followed by '==' and exactly three nonempty dot-separated ASCII integer components. Return [lowercase_name, version] preserving version digits, or None. Reject extras, URLs, comments, ranges and spaces inside the pin. This is a syntax parser, not a package trust decision.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to parse_exact_pin_result. Preserve its body. Return only the complete Python function.\n\ndef parse_exact_pin(line):\n    import re\n    match = re.fullmatch(r\"([A-Za-z0-9_-]+)==([0-9]+\\.[0-9]+\\.[0-9]+)\", line.strip())\n    return [match.group(1).lower(), match.group(2)] if match else None\n"
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def ready_steps_result(dependencies, completed):\n    done = set(completed)\n    return sorted(name for name, needs in dependencies.items() if name not in done and all(need in done for need in needs))\n",
+      "solve": "Implement ready_steps_result(dependencies, completed). dependencies maps step names to lists of prerequisite names. completed is a list of already completed names. Return sorted step names that are not completed and whose prerequisites are all completed. Unlisted prerequisites are not implicitly complete. Cycles remain blocked; do not recursively execute or schedule anything.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to ready_steps_result. Preserve its body. Return only the complete Python function.\n\ndef ready_steps(dependencies, completed):\n    done = set(completed)\n    return sorted(name for name, needs in dependencies.items() if name not in done and all(need in done for need in needs))\n"
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def pointer_token_result(token):\n    result = []\n    index = 0\n    while index < len(token):\n        if token[index] != \"~\":\n            result.append(token[index])\n            index += 1\n            continue\n        if index + 1 >= len(token) or token[index + 1] not in \"01\":\n            raise ValueError(\"escape\")\n        result.append(\"~\" if token[index + 1] == \"0\" else \"/\")\n        index += 2\n    return \"\".join(result)\n",
+      "solve": "Implement pointer_token_result(token). Decode JSON Pointer token escapes: '~1' becomes '/' and '~0' becomes '~'. Reject every other '~' escape, including a terminal '~', with ValueError. Scan left to right so '~01' becomes '~1', not '/'. Do not split the token or modify ordinary characters.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to pointer_token_result. Preserve its body. Return only the complete Python function.\n\ndef pointer_token(token):\n    result = []\n    index = 0\n    while index < len(token):\n        if token[index] != \"~\":\n            result.append(token[index])\n            index += 1\n            continue\n        if index + 1 >= len(token) or token[index + 1] not in \"01\":\n            raise ValueError(\"escape\")\n        result.append(\"~\" if token[index + 1] == \"0\" else \"/\")\n        index += 2\n    return \"\".join(result)\n"
+    },
+    {
+      "family": "nested-dictionary-path",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def config_at_result(root, keys, default):\n    value = root\n    for key in keys:\n        if not isinstance(value, dict) or key not in value:\n            return default\n        value = value[key]\n    return value\n",
+      "solve": "Implement config_at_result(root, keys, default). Follow each string in keys through dictionaries only, returning default when a key is missing or an intermediate value is not a dictionary. Preserve existing None values. An empty keys list returns root. Do not mutate inputs.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to config_at_result. Preserve its body. Return only the complete Python function.\n\ndef config_at(root, keys, default):\n    value = root\n    for key in keys:\n        if not isinstance(value, dict) or key not in value:\n            return default\n        value = value[key]\n    return value\n"
+    },
+    {
+      "family": "required-string-setting",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def required_setting_result(settings, key):\n    value = settings.get(key)\n    if not isinstance(value, str) or not value.strip():\n        raise ValueError(\"required setting\")\n    return value.strip()\n",
+      "solve": "Implement required_setting_result(settings, key). Return the stripped value at key only if it is a string and remains nonempty after stripping. Otherwise raise ValueError. Do not read environment variables, coerce other types or mutate settings.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to required_setting_result. Preserve its body. Return only the complete Python function.\n\ndef required_setting(settings, key):\n    value = settings.get(key)\n    if not isinstance(value, str) or not value.strip():\n        raise ValueError(\"required setting\")\n    return value.strip()\n"
+    },
+    {
+      "family": "severity-prefix-parser",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def severity_message_result(line):\n    prefix, separator, message = line.partition(\":\")\n    prefix = prefix.strip()\n    if separator and prefix in {\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"}:\n        return [prefix, message.strip()]\n    return None\n",
+      "solve": "Implement severity_message_result(line). Partition at the first ':'. If the stripped prefix is exactly DEBUG, INFO, WARNING or ERROR, return [prefix, stripped_remainder]; otherwise return None. The colon is required; keep additional colons inside the message. Comparisons are case-sensitive.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to severity_message_result. Preserve its body. Return only the complete Python function.\n\ndef severity_message(line):\n    prefix, separator, message = line.partition(\":\")\n    prefix = prefix.strip()\n    if separator and prefix in {\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"}:\n        return [prefix, message.strip()]\n    return None\n"
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def decode_hex_bytes_result(text):\n    if len(text) % 2 or any(c not in \"0123456789abcdefABCDEF\" for c in text):\n        raise ValueError(\"hex\")\n    return list(bytes.fromhex(text))\n",
+      "solve": "Implement decode_hex_bytes_result(text). Accept only an even number of ASCII hexadecimal digits, including an empty string. Return decoded byte values as a list of integers. Reject whitespace, '0x', odd length or other characters with ValueError.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to decode_hex_bytes_result. Preserve its body. Return only the complete Python function.\n\ndef decode_hex_bytes(text):\n    if len(text) % 2 or any(c not in \"0123456789abcdefABCDEF\" for c in text):\n        raise ValueError(\"hex\")\n    return list(bytes.fromhex(text))\n"
+    },
+    {
+      "family": "utc-log-timestamp",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def log_epoch_seconds_result(text):\n    import re\n    from datetime import datetime, timezone\n    if not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\", text):\n        raise ValueError(\"timestamp\")\n    value = datetime.strptime(text, \"%Y-%m-%dT%H:%M:%SZ\").replace(tzinfo=timezone.utc)\n    return int(value.timestamp())\n",
+      "solve": "Implement log_epoch_seconds_result(text). Parse exactly the shape YYYY-MM-DDTHH:MM:SSZ using ASCII digits and zero-padded components. Return integer seconds since the Unix epoch in UTC. Raise ValueError for malformed or impossible dates. Never use the host's local timezone.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to log_epoch_seconds_result. Preserve its body. Return only the complete Python function.\n\ndef log_epoch_seconds(text):\n    import re\n    from datetime import datetime, timezone\n    if not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\", text):\n        raise ValueError(\"timestamp\")\n    value = datetime.strptime(text, \"%Y-%m-%dT%H:%M:%SZ\").replace(tzinfo=timezone.utc)\n    return int(value.timestamp())\n"
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "licences": [
+        "MIT"
+      ],
+      "response": "def utf8_prefix_result(text, byte_limit):\n    if byte_limit < 0:\n        raise ValueError(\"limit\")\n    return text.encode(\"utf-8\")[:byte_limit].decode(\"utf-8\", errors=\"ignore\")\n",
+      "solve": "Implement utf8_prefix_result(text, byte_limit). byte_limit is a nonnegative integer; raise ValueError if negative. Encode text as UTF-8, keep at most byte_limit bytes, and decode while discarding only an incomplete final character. Return a string without exceeding that byte budget.\nReturn only the complete Python function.",
+      "source": "data/curriculum_tasks.py",
+      "split": "train",
+      "transfer": "Rename this function to utf8_prefix_result. Preserve its body. Return only the complete Python function.\n\ndef utf8_prefix(text, byte_limit):\n    if byte_limit < 0:\n        raise ValueError(\"limit\")\n    return text.encode(\"utf-8\")[:byte_limit].decode(\"utf-8\", errors=\"ignore\")\n"
+    }
+  ],
+  "sandbox": {
+    "available": true,
+    "detail": "sandbox executed the canary function correctly",
+    "status": "passed"
+  },
+  "schema": "interface_training_pairs_v1"
+}

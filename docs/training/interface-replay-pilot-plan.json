@@ -1,0 +1,833 @@
+{
+  "attempts_per_arm": 12,
+  "base_checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "context": 512,
+  "epochs": 8,
+  "examples_per_update": 8,
+  "model_seed": 1337,
+  "order_seed": 1338,
+  "prose_targets_in_replay_arm": 1881,
+  "prose_training_corpus_sha256": "f006af75202045530aa3f24399839d10ded4da0d6e9febd7c8efb05657ba34f3",
+  "schema": "interface_replay_pilot_v1",
+  "slots": [
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "1eea2ab8243db068ee03c014eb5cd42cc9ea2233cb551516b9545a1214c022ea",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 0,
+        "token_sha256": "82f6d3bdd662e03d73df560c8f258ea75ae336e7335edbbd6058beec8b0a78fa"
+      },
+      "replay": true,
+      "target_tokens": 131
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "47d2cfcac5e35d9eb3f46b8efac1a0d624b7d6b32ee93abf64ae293d2a5024ab",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 1,
+        "token_sha256": "8722b6a2cb85c9baa309f4df1c35acdb80dafffdff7b9720a7c855eedfc13d92"
+      },
+      "replay": true,
+      "target_tokens": 43
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "0007219eb713491013ce51dd2ab2a0bcb14e01e2de01d0a061874f656a8e6c68",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 2,
+        "token_sha256": "48d3332e2d3483170ddc76e96a45b0d2f2edab03d84361d1524311667f0c084a"
+      },
+      "replay": true,
+      "target_tokens": 56
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 52
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 134
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "6a7d8604277374b8823961bdfc57df8b84c2b9afc5624e264b4efa08d731deac",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 3,
+        "token_sha256": "910c4dd9bc191447632fba8af2d18e1f8e2814d693a27810b394e1813d8ab9a2"
+      },
+      "replay": true,
+      "target_tokens": 134
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "327d13260136a4db67d665fa2a910c38236e4e68589241e77df8283f6d8a50a8",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 4,
+        "token_sha256": "8e2a70fcc0af79a598e650bf6c4987596269768864d715f045fbe1a067e830ec"
+      },
+      "replay": true,
+      "target_tokens": 43
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 52
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "b223c383d48793728b755db25d3fc0b3469753ef0147cc480a56c10b89d057b9",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 5,
+        "token_sha256": "3a2b79e79ba92ac6f0ba46c96fbee7416b5d8159e1e7af99ae80ee8689003e1a"
+      },
+      "replay": true,
+      "target_tokens": 56
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 131
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "3043cf7afceeb2990ecec2858fb7e18c36866d690606e60ef0f10427ab29dad6",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 6,
+        "token_sha256": "1363c6a767c9899b48b86c26f482594a90bbf031f52673c71ca91ee4b62bf507"
+      },
+      "replay": true,
+      "target_tokens": 131
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 52
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "a76a302a46d9582e40f2038f26894d0ab582ff661412639d97db0d3105905d14",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 7,
+        "token_sha256": "69fa25fc77188c4d334b9af345a55c6bbe588a3542d6fa587762283ecf77ca7b"
+      },
+      "replay": true,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 43
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 134
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "e8e25023052bc5a518c45733fc932fa6c72859d31c78540ca0b7902d423a38b9",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 8,
+        "token_sha256": "2ddcdf65efab762b749a7d7b82ec164c440fc7207622f45f822529d5ee8dcee8"
+      },
+      "replay": true,
+      "target_tokens": 61
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 56
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "88fe3e03d5863339ae327692735d387f579099b7dbbffb1e27555dc9d843ca8e",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 9,
+        "token_sha256": "e53fcb79c3fbc3119e01d65f409f3c35cb1fe3611e362b85e37d8dcc9df10d59"
+      },
+      "replay": true,
+      "target_tokens": 84
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 131
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "18a7baa8757740a8316252b8a185ebf98ebcca3c6cc4e5b8e9d558a3900543b6",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 10,
+        "token_sha256": "34776f3f7f713604eccae4148e7e83a7dbdf7bd6c4c6574269fb00a3bcc7e508"
+      },
+      "replay": true,
+      "target_tokens": 43
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 56
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "01041e462ea3eee4010fbce487039677ab3147e10bbc2ea3f3a975052597ff57",
+        "group_sha256": "f5a42ebd8709293dbc240804ad101c5bd8bdff6871911536a9fcbcc0d9320bdf",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 11,
+        "token_sha256": "c8e4217e3e4f981d8ea4c5ffa76438915a4791f21a8f406728263d3c4d0ed63d"
+      },
+      "replay": true,
+      "target_tokens": 52
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 134
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "bfdafdfdf90e3fc8c27360ecd0905a375db4f0181797591217bec9a45a1fe154",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 50,
+        "token_sha256": "6e1fecb6591d7f4e21a4ac5a5bb7f3f0baa64dbd8d57dd5ae39470affb35217f"
+      },
+      "replay": true,
+      "target_tokens": 54
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 134
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "fbc7abb6e69bd0b39d82222d15c844184aafb842192728fcb8624bad6beda2ac",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 51,
+        "token_sha256": "88ef3e97301babb38e1d08fb03d3250daad413b4a39286a15341bc564399c0f0"
+      },
+      "replay": true,
+      "target_tokens": 52
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 131
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "ff1431aecb119c208a2c40f4bcfbd483744919c89742515c45d90bebe40ec71b",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 52,
+        "token_sha256": "112ffcde5ceca757e3606fcb09078adc583a376c0061ceb5b125eff4e4ec764b"
+      },
+      "replay": true,
+      "target_tokens": 56
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 43
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "2beb6521766fa201e5a95385a226f86eda5269901c2afe23b11506831efc5ac4",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 53,
+        "token_sha256": "9f8e0fda1c79b295db69c0899e4a0fbae87a29da94feb33f1247bd1f2964195d"
+      },
+      "replay": true,
+      "target_tokens": 43
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "e3156e03d6d62bf92dc8077dece351ecd15017f6dd24350699a6c1f2714b5869",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 54,
+        "token_sha256": "ec16346391560e117d3fa27a34eda92d3a0c64c68df7dd6212fb59f5a9a8a924"
+      },
+      "replay": true,
+      "target_tokens": 134
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 56
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 52
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "e5f3ac5d518edca4db44a0c7ae810435ba8f6184c89d018f604352b6ee31d9de",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 55,
+        "token_sha256": "947216b2fce719699ea35f0b5126636b7e554eb6474842c23514328a2497b48e"
+      },
+      "replay": true,
+      "target_tokens": 131
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "82e04290b03b7e57f98bf8b32d1129c0d8d8496daa2841312bb41cfbe373367b",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 56,
+        "token_sha256": "5a23381aa56f931c9c0fdadfa4e1c5c7b81f333911378c88548b3572643cf31d"
+      },
+      "replay": true,
+      "target_tokens": 84
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 43
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "7e8db491c28971c5a81dd1119244bac090610a57d2eeae3547f178d62587bacf",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 57,
+        "token_sha256": "63c674c758023804e313efcee001f85267d93cfeddd5274edc4ada24861598c5"
+      },
+      "replay": true,
+      "target_tokens": 60
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 62
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 131
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "b057e5020c540dcb1a337dc2703bf6af38f953272ed098e354c2ca137a363501",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 58,
+        "token_sha256": "c55cb7dc1aa9c014d2a296b2cb468085132578e4b20d72f17f9cdfaed0ac9175"
+      },
+      "replay": true,
+      "target_tokens": 134
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 56
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 52
+    },
+    {
+      "family": "utc-log-timestamp",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "d8a930acd9be0f47fdf0130f317577e0437f4150c157a066f58afc2487f11afc",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 59,
+        "token_sha256": "555fd601b942698a4892a260739932a26c1ec6f22a473b4fea808f105c5c7629"
+      },
+      "replay": true,
+      "target_tokens": 131
+    },
+    {
+      "family": "severity-prefix-parser",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 68
+    },
+    {
+      "family": "nested-dictionary-path",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 61
+    },
+    {
+      "family": "bounded-list-batches",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "dependency-ready-frontier",
+      "mixed_mode": "transfer",
+      "prose": {
+        "document_sha256": "162fb92abee7453ec692916507dc389eb968ae54935b270e09a4183fe4994ac1",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 60,
+        "token_sha256": "7c3d563362b88078dc959e05ba077a80830a1dfa155dde7f102c0678b0304213"
+      },
+      "replay": true,
+      "target_tokens": 52
+    },
+    {
+      "family": "dependency-exact-pin-parser",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 84
+    },
+    {
+      "family": "canonical-query-pair-order",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 43
+    },
+    {
+      "family": "utf8-prefix-byte-limit",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 54
+    },
+    {
+      "family": "required-string-setting",
+      "mixed_mode": "solve",
+      "prose": {
+        "document_sha256": "d12540a09e85190776dbbcca0da8c15d4d267625006b2302f1de4cad727d3f4b",
+        "group_sha256": "ad2f51d12b4cdf7281d0accec474bb5f552d598e8fa3f29807a281b03467d7e6",
+        "licences": [
+          "IETF-RFC/NIST-public"
+        ],
+        "prefix_tokens": 64,
+        "row": 61,
+        "token_sha256": "951c8fd670b6defc6003386bbffafdade9c4aaef6959f7ed8e8de2dd0ccb87af"
+      },
+      "replay": true,
+      "target_tokens": 56
+    },
+    {
+      "family": "json-pointer-token-decoding",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 134
+    },
+    {
+      "family": "append-only-config-lists",
+      "mixed_mode": "transfer",
+      "replay": false,
+      "target_tokens": 60
+    },
+    {
+      "family": "strict-hex-byte-decoder",
+      "mixed_mode": "solve",
+      "replay": false,
+      "target_tokens": 62
+    }
+  ],
+  "target_tokens_per_arm": 6920,
+  "tokenizer_sha256": "bcefb776782e7c728c19a39376746bf94816700f9ce2c4b4513a09122d5e10ac",
+  "training_pairs_sha256": "ba5899785d77a2bb34bf643247ef8f8a9ee6c6e48b5ae089a1a983fcc7da558f"
+}

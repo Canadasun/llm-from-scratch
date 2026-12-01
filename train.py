@@ -222,9 +222,14 @@ def train_step(model, optimizer, scaler, split, cfg, device, autocast_ctx, gener
         scaler.scale(loss).backward()
         total = loss.detach() if total is None else total + loss.detach()
     scaler.unscale_(optimizer)
-    torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
+    norm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
+    if cfg.strict_updates and (not bool(torch.isfinite(total)) or not bool(torch.isfinite(norm))):
+        raise RuntimeError("nonfinite loss or gradient; no completed update recorded")
+    scale = scaler.get_scale() if cfg.strict_updates else None
     scaler.step(optimizer)
     scaler.update()
+    if scale is not None and scaler.get_scale() < scale:
+        raise RuntimeError("optimizer update skipped; no completed update recorded")
     return total
 
 
@@ -323,6 +328,8 @@ def build_arg_parser():
     ap.add_argument("--log-interval", type=int, default=50)
     ap.add_argument("--sampling-mode", choices=("uniform_windows_v1", "legacy_doc_prefix_v1", "legacy_random_v1"),
                     help="window distribution; fixed when resuming, defaults to uniform for new runs")
+    ap.add_argument("--strict-updates", action="store_true",
+                    help="reject nonfinite values or skipped updates before counting an update")
     ap.add_argument("--compile", action="store_true",
                     help="torch.compile the model (PyTorch 2.x, CUDA)")
     return ap
@@ -347,6 +354,10 @@ def main(argv=None):
         cfg = PRESETS[args.preset]()
         if not cfg.lr_decay_iters:
             cfg.lr_decay_iters = cfg.max_iters
+    if args.strict_updates:
+        if resumed is not None and not cfg.strict_updates:
+            ap.error("strict-updates cannot change on exact resume")
+        cfg.strict_updates = True
     if args.sampling_mode:
         if resumed is not None and args.sampling_mode != cfg.sampling_mode:
             ap.error("sampling-mode cannot change on exact resume; use a separate training experiment")
@@ -437,6 +448,8 @@ def main(argv=None):
     print(f"Model parameters: {model.num_params():,}", flush=True)
 
     autocast_ctx, scaler, amp_name = make_autocast(device)
+    if cfg.strict_updates and resumed is None and scaler.is_enabled():
+        scaler.load_state_dict({**scaler.state_dict(), "scale": 1024.0})
     optimizer = configure_optimizer(model, cfg, device)
     if args.compile and hasattr(torch, "compile"):
         print("Compiling model (first iters are slow)...", flush=True)
