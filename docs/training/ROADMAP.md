@@ -82,4 +82,6 @@ The [interface and replay pilot](interface-replay-pilot.md) now has verified
 training examples, an exact token-matched replay plan, and frozen gates.
 The three-arm rehearsal passed with identical per-update target counts and
 verified replay hashes. The target-normalized update runner and disposable CUDA check passed.
-All three training arms completed. Endpoint evaluation remains.
+All three arms completed and were evaluated in Linux isolation. Both mixed
+arms retained defensive scores and failed the interface and Python improvement
+gates. The pilot is closed and Phase 4 remains the accepted checkpoint.

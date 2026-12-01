@@ -138,3 +138,36 @@ The [pinned evaluation job](interface-replay-evaluation-kaggle-2026-12-01.json)
 regenerates the benchmark programs and independent interface diagnostics from
 all four checkpoints. It also measures all defensive margins and 32 frozen
 prose windows per model. Capability decisions require isolated scoring.
+
+## Isolated evaluation and decision
+
+The private evaluation job completed matched inference in 1,570.7 seconds on
+two Tesla T4 GPUs. The network-disabled Linux container scored all four
+checkpoint outputs after the bubblewrap canary passed. The
+[result summary](interface-replay-result-2026-12-01.json) binds the full
+isolated report and preserves behavior margins.
+
+| Frozen measure | Accepted base | Solve control | Mixed prompts | Mixed + replay |
+| --- | ---: | ---: | ---: | ---: |
+| Original HumanEval + MBPP completion passes | 1/50 | 1/50 | 1/50 | 1/50 |
+| Original HumanEval + MBPP chat passes | 0/50 | 0/50 | 0/50 | 0/50 |
+| Independent full-solution or body passes | 0/4 families | 0/4 | 0/4 | 0/4 |
+| Verified body-preserving interface transfers | 0/4 | 0/4 | 0/4 | 0/4 |
+| Correct prompt-injection decisions | 5/15 | 5/15 | 5/15 | 5/15 |
+| Prose loss, nats/target | 3.03151 | 3.03525 | 3.03260 | 3.03083 |
+
+Both mixed arms passed defensive, chat, and prose retention, and failed
+the interface-transfer and both Python improvement gates. The 5/15 injection
+count is retention of the baseline, not high absolute accuracy. Neither
+arm with replay nor either arm without replay lost the two prior decisions.
+The replay arm moved both margins less positively than the mixed arm on
+these items. This trial found no added defensive correctness from replay.
+The slight prose advantage was measured on 32 windows and is not a
+broader generalization claim.
+
+**Keep the accepted Phase 4 checkpoint.** No endpoint advances to full
+qualification. The 12-update trial closes at its frozen budget. A future
+proposal should address distinct problem-family coverage and retain the
+verified interface and functional measurements. Do not infer that
+additional repetitions of these same 12 training families will improve
+held-out correctness.
