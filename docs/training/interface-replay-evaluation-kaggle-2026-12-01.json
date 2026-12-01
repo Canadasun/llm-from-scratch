@@ -1,0 +1,24 @@
+{
+  "purpose": "Replay pilot matched four-checkpoint inference with frozen Python and retention gates",
+  "code_slug": "llmfs-code-interface-score-20261201",
+  "code_commit": "072789c9578245813d2361c89b448dcf124d26ed",
+  "code_tar_sha256": "b74daa70e4903b9f946378866ed78de378ac7817ca4b31b73b5538d64e731558",
+  "data_slug": "llmfs-corpus-v3",
+  "state_slug": "llmfs-p4-base",
+  "state_ckpt_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+  "extra_inputs": {"bench": ["llmfs-bench-frozen-20261114", "bench-manifest.json"]},
+  "kernel_inputs": {"endpoints": ["idowuaye/llmfs-interface-pilot-20261201", "training.json"]},
+  "steps": [
+    {
+      "name": "interface-replay-evaluation",
+      "args": [
+        "-m", "evals.interface_replay_pilot", "generate",
+        "--endpoints", "{endpoints}", "--base", "{state}/ckpt.pt",
+        "--bench-dir", "{bench}", "--data-dir", "{data}",
+        "--validation", "{src}/docs/training/sampler-control-validation-2026-11-14.json",
+        "--out", "{work}/generated"
+      ],
+      "timeout": 4800
+    }
+  ]
+}

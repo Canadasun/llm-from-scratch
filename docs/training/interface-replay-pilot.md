@@ -122,4 +122,19 @@ The [pinned training configuration](interface-replay-pilot-kaggle-2026-12-01.jso
 expects a private compact replay file. The verified local replay artifact is
 44,608 bytes with SHA-256
 `066dc506a757c17b9ca0e8f151233c1b8de4c7aff7e28f60681de46b086e05ea`.
-It has yet to be uploaded. No accepted-model updates ran for this stage.
+The disposable preflight used neither that artifact nor the accepted weights.
+
+## Three-arm training result
+
+The private training job `idowuaye/llmfs-interface-pilot-20261201` version 1
+attached the 44,608-byte verified replay artifact. All three arms completed
+12 updates and 6,920 visible targets each in a 41.2-second subprocess on a
+Tesla T4. The [training evidence](interface-replay-training-2026-12-01.json)
+records identical initial state, recipe and per-update counts across arms.
+All downloaded endpoint hashes matched. The accepted Phase 4 checkpoint
+remains the local testing model.
+
+The [pinned evaluation job](interface-replay-evaluation-kaggle-2026-12-01.json)
+regenerates the benchmark programs and independent interface diagnostics from
+all four checkpoints. It also measures all defensive margins and 32 frozen
+prose windows per model. Capability decisions require isolated scoring.

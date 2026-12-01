@@ -82,4 +82,4 @@ The [interface and replay pilot](interface-replay-pilot.md) now has verified
 training examples, an exact token-matched replay plan, and frozen gates.
 The three-arm rehearsal passed with identical per-update target counts and
 verified replay hashes. The target-normalized update runner and disposable CUDA check passed.
-The three-arm pilot awaits private replay attachment and execution.
+All three training arms completed. Endpoint evaluation remains.
