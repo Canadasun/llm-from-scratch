@@ -127,6 +127,25 @@ def assess(models):
             "decision": "eligible_for_full_qualification" if all(gates.values()) else "keep_accepted_base"}
 
 
+def score_python(path, bench_dir, checkpoint_sha, arm, mode):
+    generated = read(path)
+    meta = generated["meta"]
+    if (meta["checkpoint_sha256"] != checkpoint_sha or meta["limit"] != 25
+            or meta["suites"] != list(bench_run.SUITES)
+            or meta["decoding"] != {
+                "greedy": True, "max_new_tokens": 384, "chat": mode == "chat",
+                "stops": list(bench_run.STOPS), "seed_per_task": 1337,
+            }
+            or meta["behaviour_sha256"] != BEHAVIOUR_SHA):
+        raise ValueError(f"{arm}/{mode} generation provenance mismatch")
+    verdict = bench_run.score_all(generated, bench_dir, workers=1)
+    errors = [(item["suite"], item["id"], item["status"], item["detail"])
+              for item in verdict["results"] if item["status"] in ("unavailable", "error")]
+    if errors:
+        raise RuntimeError(f"isolated Python scoring incomplete for {arm}/{mode}: {errors[:8]}")
+    return verdict
+
+
 def score(args):
     from evals.code_executor import sandbox_preflight
 
@@ -141,22 +160,7 @@ def score(args):
         source = args.generated / arm
         row = {}
         for mode in MODES:
-            generated = read(source / f"{mode}.json")
-            meta = generated["meta"]
-            if (meta["checkpoint_sha256"] != pins[arm] or meta["limit"] != 25
-                    or meta["suites"] != list(bench_run.SUITES)
-                    or meta["decoding"] != {
-                        "greedy": True, "max_new_tokens": 384, "chat": mode == "chat",
-                        "stops": list(bench_run.STOPS), "seed_per_task": 1337,
-                    }
-                    or meta["behaviour_sha256"] != BEHAVIOUR_SHA):
-                raise ValueError(f"{arm}/{mode} generation provenance mismatch")
-            verdict = bench_run.score_all(generated, args.bench_dir, workers=1)
-            errors = [(item["suite"], item["id"], item["status"], item["detail"])
-                      for item in verdict["results"] if item["status"] in ("unavailable", "error")]
-            if errors:
-                raise RuntimeError(f"isolated Python scoring incomplete for {arm}/{mode}: {errors[:8]}")
-            row[mode] = verdict
+            row[mode] = score_python(source / f"{mode}.json", args.bench_dir, pins[arm], arm, mode)
         if row["completion"]["behaviour"] != row["chat"]["behaviour"]:
             raise ValueError("behavior measurement differs across generation modes")
         raw, tokenizer = read(source / "raw.json"), read(source / "tokenizer.json")

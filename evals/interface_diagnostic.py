@@ -55,29 +55,29 @@ def rows():
         yield f"{task.family}:transfer", renamed, "module", transfer
 
 
-def protocol():
+def protocol(*, checkpoint_sha=BASE_SHA, device="cpu"):
     source = Path(interface_diagnostic_tasks.__file__)
     actual = hashlib.sha256(source.read_bytes()).hexdigest()
     if actual != FIXTURE_SHA:
         raise ValueError("evaluation fixtures differ from the isolated control run")
-    return {"fixture_sha256": actual, "checkpoint_sha256": BASE_SHA, "tokenizer_sha256": TOKENIZER_SHA,
+    return {"fixture_sha256": actual, "checkpoint_sha256": checkpoint_sha, "tokenizer_sha256": TOKENIZER_SHA,
             "rows": {key: text for key, _, _, text in rows()}, "max_new_tokens": BUDGET,
             "seed_per_response": SEED, "temperature": 1.0, "top_k": 1, "context": 1024,
-            "backend": "cpu_float32_deterministic_math_sdpa", "truncation": "forbidden"}
+            "backend": f"{device}_float32_deterministic_math_sdpa", "truncation": "forbidden"}
 
 
-def generate(base):
+def generate(base, *, checkpoint_sha=BASE_SHA, device="cpu"):
     import torch
 
     from evals.evidence import file_sha256
     from evals.loader import load_checkpoint
     from training.sampler_control import deterministic_runtime
 
-    recipe = protocol()
-    if file_sha256(base) != BASE_SHA:
+    recipe = protocol(checkpoint_sha=checkpoint_sha, device=device)
+    if file_sha256(base) != checkpoint_sha:
         raise ValueError("accepted checkpoint checksum mismatch")
     with deterministic_runtime(), torch.inference_mode():
-        model, tokenizer, _ = load_checkpoint(base, "cpu")
+        model, tokenizer, _ = load_checkpoint(base, device)
         tokenizer_state = tokenizer.to_dict()
         if tokenizer_digest(tokenizer_state) != TOKENIZER_SHA or model.cfg.block_size != 1024:
             raise ValueError("unexpected accepted tokenizer or context")
@@ -88,22 +88,22 @@ def generate(base):
             if len(ids) + BUDGET > model.cfg.block_size:
                 raise ValueError("prompt and continuation do not fit the context")
             torch.manual_seed(SEED)
-            output = model.generate(torch.tensor([ids]), BUDGET, temperature=1.0, top_k=1, stop_ids=stops)
+            output = model.generate(torch.tensor([ids], device=device), BUDGET, temperature=1.0, top_k=1, stop_ids=stops)
             generated = output[0, len(ids):].tolist()
             stop = finish_tokens(generated, stops, BUDGET)
             responses[key] = {**stop, "token_ids": generated, "prompt_tokens": len(ids),
                               "response": tokenizer.decode(generated[:stop["response_tokens"]])}
             print(f"{key} {stop['stop_reason']}", flush=True)
-    if file_sha256(base) != BASE_SHA:
+    if file_sha256(base) != checkpoint_sha:
         raise ValueError("accepted checkpoint changed during generation")
     return {"schema": "python_interface_responses_v1", "protocol_sha256": digest(recipe),
             "torch": str(torch.__version__), "tokenizer": tokenizer_state, "responses": responses}
 
 
-def score(saved):
+def score(saved, *, checkpoint_sha=BASE_SHA, device="cpu"):
     from tokenization import from_dict
 
-    if saved["schema"] != "python_interface_responses_v1" or saved["protocol_sha256"] != digest(protocol()):
+    if saved["schema"] != "python_interface_responses_v1" or saved["protocol_sha256"] != digest(protocol(checkpoint_sha=checkpoint_sha, device=device)):
         raise ValueError("unexpected diagnostic protocol")
     if tokenizer_digest(saved["tokenizer"]) != TOKENIZER_SHA:
         raise ValueError("accepted tokenizer checksum mismatch")
