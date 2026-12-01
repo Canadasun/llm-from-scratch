@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from contextlib import contextmanager
 import statistics
 import tempfile
 
@@ -76,7 +77,19 @@ def verify_schedule(data_dir):
             "corpus_sha256": CORPUS_SHA, "coverage": coverage}
 
 
-def run(data_dir):
+@contextmanager
+def rehearsal_runtime(attention):
+    if attention not in ("math", "efficient"):
+        raise ValueError("unknown attention backend")
+    with deterministic_runtime():
+        if attention == "efficient":
+            # Disable the math fallback so unsupported GPU kernels fail visibly.
+            torch.backends.cuda.enable_math_sdp(False)
+            torch.backends.cuda.enable_mem_efficient_sdp(True)
+        yield
+
+
+def run(data_dir, attention="math"):
     if not torch.cuda.is_available():
         raise RuntimeError("Track B rehearsal requires CUDA")
     data = verify_schedule(data_dir)
@@ -86,7 +99,7 @@ def run(data_dir):
               "--learning-rate", "0.0006", "--warmup-iters", "1000", "--max-iters", str(REHEARSAL_UPDATES),
               "--lr-decay-iters", str(TOTAL_UPDATES), "--eval-iters", "2", "--eval-interval", "1000",
               "--checkpoint-interval", "1000", "--log-interval", "1"]
-    with deterministic_runtime(), tempfile.TemporaryDirectory(prefix="track-b-rehearsal-") as temp:
+    with rehearsal_runtime(attention), tempfile.TemporaryDirectory(prefix="track-b-rehearsal-") as temp:
         root = Path(temp)
         whole, first, resumed = (root / name for name in ("whole", "first", "resumed"))
         train.main([*common, "--out-dir", str(whole)])
@@ -113,6 +126,7 @@ def run(data_dir):
             raise ValueError("nonfinite or nonmonotonic rehearsal log")
         speed = statistics.median(row["tokens_per_second"] for row in updates[2:])
         return {"schema": "track_b_cuda_rehearsal_v1", **data, "comparisons": comparisons,
+                "attention_backend": attention,
                 "whole_status": a_status, "resume_status": b_status, "interruption_status": first_status,
                 "cuda": torch.version.cuda, "torch": str(torch.__version__), "gpu": torch.cuda.get_device_name(0),
                 "gpu_count": torch.cuda.device_count(),
@@ -120,6 +134,11 @@ def run(data_dir):
                 "rehearsal_processed_targets": REHEARSAL_UPDATES * TOKENS_PER_UPDATE * 2,
                 "median_steady_step_targets_per_second": speed,
                 "projected_compute_hours_without_overhead": TOTAL_UPDATES * TOKENS_PER_UPDATE / speed / 3600,
+                "whole_path_targets_per_second_including_overhead":
+                    REHEARSAL_UPDATES * TOKENS_PER_UPDATE / a_status["elapsed_seconds"],
+                "extra_segment_elapsed_seconds": round(first_status["elapsed_seconds"]
+                                                        + b_status["elapsed_seconds"]
+                                                        - a_status["elapsed_seconds"], 1),
                 "run_updates_cap": TOTAL_UPDATES, "run_targets_cap": TOTAL_UPDATES * TOKENS_PER_UPDATE}
 
 
@@ -128,10 +147,11 @@ def main():
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--data-only", action="store_true")
+    parser.add_argument("--attention", choices=("math", "efficient"), default="math")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("choose a new report path")
-    result = verify_schedule(args.data_dir) if args.data_only else run(args.data_dir)
+    result = verify_schedule(args.data_dir) if args.data_only else run(args.data_dir, args.attention)
     with args.out.open("x") as stream:
         json.dump(result, stream, indent=2, sort_keys=True)
         stream.write("\n")

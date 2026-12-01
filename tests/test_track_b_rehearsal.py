@@ -33,3 +33,15 @@ def test_resume_comparison_checks_nested_optimizer_tensors_and_dtypes():
     assert same(base, {"opt": [None, {"state": torch.tensor([1, 2])}]})
     assert not same(base, {"opt": [None, {"state": torch.tensor([1, 3])}]})
     assert not same(base, {"opt": [None, {"state": torch.tensor([1, 2], dtype=torch.int32)}]})
+
+
+def test_efficient_runtime_disallows_fallback_and_restores_flags():
+    from training.track_b_rehearsal import rehearsal_runtime
+
+    original = (torch.backends.cuda.math_sdp_enabled(), torch.backends.cuda.mem_efficient_sdp_enabled())
+    with rehearsal_runtime("efficient"):
+        assert torch.are_deterministic_algorithms_enabled()
+        assert not torch.backends.cuda.math_sdp_enabled()
+        assert torch.backends.cuda.mem_efficient_sdp_enabled()
+        assert not torch.backends.cuda.flash_sdp_enabled()
+    assert (torch.backends.cuda.math_sdp_enabled(), torch.backends.cuda.mem_efficient_sdp_enabled()) == original
