@@ -108,3 +108,32 @@ The [matched evaluation configuration](breadth-evaluation-kaggle-2026-12-01.json
 uses those endpoints and the unchanged base. It verifies the final
 per-update count sequence for each arm before generating, and scores
 interface transfer separately from Python correctness.
+
+## Isolated scoring and decision
+
+The private evaluation job completed in 1,523.7 seconds using two Tesla T4
+GPUs. All three checkpoints were scored in the network-disabled Linux
+container after bubblewrap preflight. The
+[result summary](breadth-result-2026-12-01.json) binds the full isolated report.
+
+| Frozen measure | Accepted base | Narrow | Broad |
+| --- | ---: | ---: | ---: |
+| Original Python completion passes | 1/50 | 1/50 | 1/50 |
+| Original Python chat passes | 0/50 | 0/50 | 0/50 |
+| Independent full-solution or body passes | 0/4 families | 0/4 | 0/4 |
+| Body-preserving interface transfers | 0/4 | 0/4 | 0/4 |
+| Correct prompt-injection decisions | 5/15 | 4/15 | 4/15 |
+| Prose loss, nats/target | 3.03151 | 3.03254 | 3.03142 |
+
+Both arms lost the same tool-output decision. Its margin fell from
++0.00650 nats/token for the base to −0.03205 for narrow and −0.03218 for
+broad. Abstention and recommendation counts were unchanged. The broad arm
+passed prose and chat retention and failed the other four gates. Neither
+extra problem-family coverage nor the measured prose difference produced
+a functional gain in this 6,920-target trial.
+
+**Retain Phase 4.** Neither endpoint advances to final qualification.
+Close this pilot at its fixed budget. Before a further training proposal,
+review whether the repeated small budgets and corpus design can provide
+an informative update while protecting defensive retention. This single
+run does not establish what a larger or different training regime would do.
