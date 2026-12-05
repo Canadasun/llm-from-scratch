@@ -3,6 +3,8 @@ repository-level splits, a manifest, a code-aware tokenizer and token shards.
 
     python -m data.build_phase2 --out DIR --stack-files 12 --target-bytes 2000000000
     python -m data.build_phase2 --out DIR --sources cpython --target-bytes 50000000
+    python -m data.build_phase2 --out DIR --stack-files 144 --target-bytes 60000000000 \
+        --near-dup-scope file --tokenizer ~/llmfs-data/corpus-v3/shards/tokenizer.json
 
 Hugging Face data is read as Parquet with pyarrow; nothing from a dataset is
 executed. The token comes from HF_TOKEN or the huggingface_hub token file and is
@@ -10,6 +12,7 @@ only ever sent as a request header to huggingface.co.
 """
 
 import argparse
+import itertools
 import json
 import os
 import random
@@ -126,6 +129,21 @@ def _prefilter(row):
     return {**row, "verdict": verdict}
 
 
+def batched(iterable, size):
+    it = iter(iterable)
+    while True:
+        batch = list(itertools.islice(it, size))
+        if not batch:
+            return
+        yield batch
+
+
+def dedup_scope(row, scope):
+    if scope == "global":
+        return None
+    return row["file"] if row["source"] == STACK["name"] else row["source"]
+
+
 def contamination_index(eval_dir):
     from data.contamination import _eval_strings
     texts = [t for _, t in _eval_strings(eval_dir)] if Path(eval_dir).exists() else []
@@ -146,6 +164,7 @@ def build(args):
     if "stack" in args.sources:
         sources.append(stack_rows(cache, args.stack_files, args.seed))
     stats, dedup, exact = {}, P.NearDuplicateIndex(), set()
+    scope_key = None
     contamination = contamination_index(args.eval_dir)
     docs = {"train": out / "train.jsonl", "val": out / "val.jsonl", "test": out / "holdout_test.jsonl"}
     handles = {k: open(v, "w", encoding="utf-8") for k, v in docs.items()}
@@ -156,9 +175,16 @@ def build(args):
         for source in sources:
             yield from source
 
+    def filtered(pool):
+        for batch in batched(rows(), args.batch_rows):
+            yield from pool.map(_prefilter, batch, chunksize=64)
+
     try:
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
-            for row in pool.map(_prefilter, rows(), chunksize=64):
+            for row in filtered(pool):
+                key = dedup_scope(row, args.near_dup_scope)
+                if key != scope_key:
+                    dedup, scope_key = P.NearDuplicateIndex(), key
                 st = stats.setdefault(row["source"], P.SourceStats(row["source"]))
                 st.rows_in += 1
                 v = row["verdict"]
@@ -203,7 +229,8 @@ def build(args):
                 "elapsed_seconds": round(time.monotonic() - started, 1),
                 "target_bytes": args.target_bytes, "bytes": total, "code_bytes": code_bytes,
                 "prose_bytes": prose_bytes, "code_fraction": round(code_bytes / total, 4) if total else 0,
-                "allowed_licences": sorted(P.ALLOWED_LICENCES), "split": {"by": "repository",
+                "allowed_licences": sorted(P.ALLOWED_LICENCES), "near_dup_scope": args.near_dup_scope,
+                "split": {"by": "repository",
                 "val_fraction": args.val_fraction, "test_fraction": args.test_fraction},
                 "sources": {"stack": STACK if "stack" in args.sources else None,
                             "cpython": CPYTHON if "cpython" in args.sources else None},
@@ -244,23 +271,36 @@ def stratified_sample(path, max_chars, seed):
     return "".join(parts)
 
 
+def load_tokenizer(path):
+    from data.shards import canonical_json, sha256_bytes
+    data = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
+    return tokenization.from_dict(data), sha256_bytes(canonical_json(data).encode("utf-8"))
+
+
 def tokenize(args):
     out = Path(args.out)
-    sample = stratified_sample(out / "train.jsonl", args.tokenizer_chars, args.seed)
-    tok = tokenization.build_with_specials("bpe_code", sample, vocab_size=args.vocab_size,
-                                           bpe_train_chars=len(sample), verbose=True)
-    held = "".join(list(iter_jsonl(out / "val.jsonl"))[:2000])
+    if args.tokenizer:
+        tok, tok_sha = load_tokenizer(args.tokenizer)
+        sample = ""
+    else:
+        sample = stratified_sample(out / "train.jsonl", args.tokenizer_chars, args.seed)
+        tok = tokenization.build_with_specials("bpe_code", sample, vocab_size=args.vocab_size,
+                                               bpe_train_chars=len(sample), verbose=True)
+        tok_sha = None
+    held = "".join(itertools.islice(iter_jsonl(out / "val.jsonl"), 2000))
     ids = tok.encode(held) if held else []
     if held and tok.decode(ids) != held:
         raise SystemExit("tokenizer round-trip failed on validation text")
     bpt = len(held.encode("utf-8")) / len(ids) if ids else None
     shard_dir = out / "shards"
-    docs = [(t, "train") for t in iter_jsonl(out / "train.jsonl")] + [(t, "val") for t in iter_jsonl(out / "val.jsonl")]
+    docs = itertools.chain(((t, "train") for t in iter_jsonl(out / "train.jsonl")),
+                           ((t, "val") for t in iter_jsonl(out / "val.jsonl")))
     corpus = json.loads((out / "corpus-manifest.json").read_text())
     _, digest = write_shards(docs, tok, shard_dir, source={"corpus_manifest_sha256": sha256_file(out / "corpus-manifest.json"),
                                                            "code_fraction": corpus["code_fraction"]})
     report = {"vocab_size": tok.vocab_size, "validation_bytes_per_token": round(bpt, 3) if bpt else None,
-              "shard_manifest_sha256": digest, "tokenizer_sample_chars": len(sample)}
+              "shard_manifest_sha256": digest, "tokenizer_sample_chars": len(sample),
+              "tokenizer_reused_sha256": tok_sha}
     (out / "tokenizer-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
     return report
@@ -283,6 +323,9 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--skip-tokenize", action="store_true")
+    ap.add_argument("--near-dup-scope", choices=["global", "file"], default="global")
+    ap.add_argument("--batch-rows", type=int, default=20000)
+    ap.add_argument("--tokenizer", default=None, help="reuse a frozen tokenizer.json instead of training one")
     args = ap.parse_args(argv)
     build(args)
     if not args.skip_tokenize:

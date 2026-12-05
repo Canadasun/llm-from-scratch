@@ -142,8 +142,28 @@ def gpu_base_preset():
     )
 
 
+def gpu_350m_preset():
+    return TrainConfig(
+        block_size=2048,
+        n_layer=24,
+        n_head=16,
+        n_embd=1024,
+        dropout=0.0,
+        batch_size=16,
+        grad_accum_steps=16,
+        learning_rate=3e-4,
+        max_iters=57220,
+        eval_interval=1000,
+        eval_iters=40,
+        warmup_iters=2000,
+        tokenizer="bpe",
+        vocab_size=16384,
+        bpe_train_chars=1_200_000,
+    )
+
+
 PRESETS = {"cpu": cpu_preset, "gpu": gpu_preset, "gpu_large": gpu_large_preset,
-           "gpu_xl": gpu_xl_preset, "gpu_base": gpu_base_preset}
+           "gpu_xl": gpu_xl_preset, "gpu_base": gpu_base_preset, "gpu_350m": gpu_350m_preset}
 
 
 def restore_train_config(values):
