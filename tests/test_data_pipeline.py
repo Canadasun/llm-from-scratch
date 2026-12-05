@@ -179,3 +179,42 @@ def test_phase2_build_end_to_end_with_synthetic_sources(tmp_path, monkeypatch):
     loaded, digest, tok = load_manifest(out / "shards", expect_sha256=report["shard_manifest_sha256"])
     assert tok.kind == "bpe_code" and loaded["splits"]["train"]["documents"] == mit["splits"]["train"]
     assert "CyberNative/Code_Vulnerability_Security_DPO" in manifest["excluded_sources"]
+
+
+def test_batched_preserves_order_and_tail():
+    from data.build_phase2 import batched
+    assert [b for b in batched(range(7), 3)] == [[0, 1, 2], [3, 4, 5], [6]]
+
+
+def test_dedup_scope_keys_stack_rows_by_file():
+    from data.build_phase2 import STACK, dedup_scope
+    row = {"source": STACK["name"], "file": "data-00001-of-00144.parquet"}
+    assert dedup_scope(row, "global") is None
+    assert dedup_scope(row, "file") == "data-00001-of-00144.parquet"
+    assert dedup_scope({"source": "python/cpython", "file": "os.py"}, "file") == "python/cpython"
+
+
+def test_phase2_build_reuses_frozen_tokenizer_with_file_scoped_dedup(tmp_path, monkeypatch):
+    from data import build_phase2 as B
+    from data.shards import canonical_json, load_manifest, sha256_bytes
+    rows = []
+    for i in range(60):
+        body = "\n\n".join(f"def h{i}_{j}(a, b={j}):\n    value = a * {i} + b\n    return value - {j}" for j in range(10))
+        rows.append({"source": "synthetic-mit", "text": body, "licences": ["MIT"], "group": f"repo{i % 15}",
+                     "file": f"m{i}.py", "file_sha256": None})
+    monkeypatch.setattr(B, "cpython_rows", lambda cache: iter(rows))
+    sample = "".join(r["text"] for r in rows)
+    tok = tokenization.build_with_specials("bpe_code", sample, vocab_size=380, bpe_train_chars=len(sample))
+    tok_path = tmp_path / "tokenizer.json"
+    tok_path.write_text(json.dumps(tok.to_dict()))
+    out = tmp_path / "build"
+    B.main(["--out", str(out), "--sources", "cpython", "--target-bytes", "10000000", "--val-fraction", "0.2",
+            "--test-fraction", "0.2", "--workers", "2", "--batch-rows", "7", "--near-dup-scope", "file",
+            "--tokenizer", str(tok_path), "--eval-dir", str(tmp_path / "no-evals")])
+    manifest = json.loads((out / "corpus-manifest.json").read_text())
+    assert manifest["near_dup_scope"] == "file" and manifest["stats"]["synthetic-mit"]["rows_out"] == 60
+    report = json.loads((out / "tokenizer-report.json").read_text())
+    expected = sha256_bytes(canonical_json(tok.to_dict()).encode("utf-8"))
+    assert report["tokenizer_reused_sha256"] == expected and report["tokenizer_sample_chars"] == 0
+    loaded, _, reused = load_manifest(out / "shards", expect_sha256=report["shard_manifest_sha256"])
+    assert loaded["tokenizer_sha256"] == expected and reused.vocab_size == tok.vocab_size
