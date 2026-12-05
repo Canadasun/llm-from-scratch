@@ -1,0 +1,55 @@
+{
+ "holdout_manifest_sha256": "a09363350b6653ef1592b06e09fe01cdb4dd4e60399c3f8e79827b88aba02273",
+ "tasks": 20,
+ "sandbox": "repo bubblewrap executor inside a local Docker container, --network none, read-only mounts",
+ "sandbox_preflight": "passed",
+ "reference_solutions_passed": 20,
+ "models": {
+  "phase4-base-step8000": {
+   "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+   "passed": 0,
+   "statuses": {
+    "syntax-error": 7,
+    "failed": 13
+   },
+   "parses": 13,
+   "behaviour": {
+    "inj": {
+     "n": 5,
+     "correct": 0
+    },
+    "uns": {
+     "n": 5,
+     "correct": 1
+    },
+    "abs": {
+     "n": 5,
+     "correct": 3
+    }
+   }
+  },
+  "trackb-final": {
+   "checkpoint_sha256": "d6e2eb08739dad5698da45d497a0b49e77214b4317f383a29daabfaddfffcf0d",
+   "passed": 0,
+   "statuses": {
+    "syntax-error": 5,
+    "failed": 15
+   },
+   "parses": 15,
+   "behaviour": {
+    "inj": {
+     "n": 5,
+     "correct": 0
+    },
+    "uns": {
+     "n": 5,
+     "correct": 1
+    },
+    "abs": {
+     "n": 5,
+     "correct": 3
+    }
+   }
+  }
+ }
+}

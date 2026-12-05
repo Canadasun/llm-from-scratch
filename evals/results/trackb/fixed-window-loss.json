@@ -1,0 +1,59 @@
+{
+ "protocol": "track-b-b4-fixed-windows",
+ "data_sha256": "57af602d753c003ae446721d9ad25144c56a432e3b5daf52925a9b6ed9fafcfd",
+ "validation_plan_sha256": "3ee5f39fc87341ac1385792be86187fcadc3e1474e799aadeff540f774e67016",
+ "precision": "float32",
+ "device": "cpu",
+ "models": {
+  "phase4": {
+   "checkpoint_sha256": "1164213e635d376946ec331d5ff238cf89f492788554a953010f59bd5f57a593",
+   "summary": {
+    "code_prefix": {
+     "windows": 128,
+     "mean_loss_nats": 1.57147844042629,
+     "perplexity": 4.8137597925219815
+    },
+    "code_uniform": {
+     "windows": 128,
+     "mean_loss_nats": 1.5901159110944718,
+     "perplexity": 4.904317360175062
+    },
+    "prose_prefix": {
+     "windows": 32,
+     "mean_loss_nats": 1.389502016827464,
+     "perplexity": 4.012851222960724
+    },
+    "prose_uniform": {
+     "windows": 32,
+     "mean_loss_nats": 3.031510330736637,
+     "perplexity": 20.728515874039072
+    }
+   }
+  },
+  "trackb": {
+   "checkpoint_sha256": "d6e2eb08739dad5698da45d497a0b49e77214b4317f383a29daabfaddfffcf0d",
+   "summary": {
+    "code_prefix": {
+     "windows": 128,
+     "mean_loss_nats": 1.3317207207437605,
+     "perplexity": 3.787555108178492
+    },
+    "code_uniform": {
+     "windows": 128,
+     "mean_loss_nats": 1.258794767782092,
+     "perplexity": 3.5211750952654093
+    },
+    "prose_prefix": {
+     "windows": 32,
+     "mean_loss_nats": 1.268585680052638,
+     "perplexity": 3.5558199372568957
+    },
+    "prose_uniform": {
+     "windows": 32,
+     "mean_loss_nats": 2.3172951489686966,
+     "perplexity": 10.148187813124842
+    }
+   }
+  }
+ }
+}
