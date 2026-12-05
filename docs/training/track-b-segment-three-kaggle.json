@@ -1,0 +1,18 @@
+{
+  "purpose": "Track B third segment, exact resume from verified segment-two handoff",
+  "code_slug": "llmfs-code-track-b-handoff-20261201",
+  "code_commit": "28cc176ea4f5863d539f39b63582020682378485",
+  "code_tar_sha256": "fbc3d8505d1347514b77124944cbbd318e72c1649599faa6ec8b057767749ec9",
+  "data_slug": "llmfs-corpus-v3",
+  "kernel_timeout_seconds": 29700,
+  "kernel_inputs": {"parent": ["idowuaye/llmfs-track-b-segment-two-20261202", "handoff.json"]},
+  "steps": [
+    {
+      "name": "track-b-segment-three",
+      "args": ["-m", "training.track_b_session", "--data-dir", "{data}",
+               "--out", "{work}/handoff", "--stop-step", "14304", "--deadline-seconds", "28800",
+               "--resume-dir", "{parent}", "--expect-parent-sha256", "fea1dc577ddd9245538a487a6bb100efaefe22a00ec63829eb6c32d0245ae8f6"],
+      "timeout": 29100
+    }
+  ]
+}

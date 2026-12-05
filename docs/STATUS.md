@@ -5,6 +5,11 @@ audit of commit e6b115b. It is deliberately not promotional.
 
 ## Headline
 
+December 5: [Track B](training/track-b-result-2026-12-05.md) re-pretrained the base from
+random weights with the fixed sampler (2.5B targets, four free-GPU sessions). Loss improved
+sharply and HumanEval rose from 2 to 4 of 157, but the private holdout stayed at 0/20 and
+prompt-injection accuracy fell from 5/15 to 3/15. Phase 4 remains the accepted base.
+
 November 14: [training recovery and real-checkpoint CPU pilot](training/recovery-2026-11-14.md)
 fixes SFT checkpoint/data integrity and resume defects. A small validation sample
 improved during eight training steps; capability improvement is unproven and the

@@ -1,7 +1,9 @@
 # Track B queue · fixed-sampler base pretraining
 
-**Status** — B0 and B1 passed on December 1, 2026. B2 is blocked by
-verified free-GPU availability. No full pretraining job has been submitted.
+**Status** — Closed December 5, 2026. B3 trained the fixed-sampler base to
+step 19,073. B4 passed the public coding and prose gates but failed the private
+holdout and prompt-injection retention gates, so Phase 4 remains accepted and
+B5 does not start. [Result](track-b-result-2026-12-05.md)
 
 ## Decision and evidence
 
